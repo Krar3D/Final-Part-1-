@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>زبدة دوال الإكسل — شرح + محاكاة تفاعلية لكل دالة</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #eef2f7;
+      --text: #111827;
+      --text-soft: #4b5563;
+      --border: #dfe5ef;
+      --header-bg: rgba(255, 255, 255, 0.88);
+      --code-bg: #111827;
+      --code-fg: #f8fafc;
+      --kbd-bg: #ffffff;
+      --kbd-fg: #1f2937;
+      --kbd-border: #cbd5e1;
+      --kbd-bottom: #94a3b8;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+
+      --excel-green: #107c41;
+      --excel-green-soft: rgba(16, 124, 65, 0.12);
+
+      --tip-bg: #fff7ed;
+      --tip-border: #ea580c;
+      --tip-fg: #7c2d12;
+
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-fg: #166534;
+
+      --warn-bg: #fef9c3;
+      --warn-border: #ca8a04;
+      --warn-fg: #854d0e;
+
+      --err-bg: #fee2e2;
+      --err-border: #dc2626;
+      --err-fg: #991b1b;
+
+      --sum: #0d9488;
+      --sum-bg: #f0fdfa;
+      --avg: #2563eb;
+      --avg-bg: #eff6ff;
+      --max: #d97706;
+      --max-bg: #fffbeb;
+      --min: #db2777;
+      --min-bg: #fdf2f8;
+      --if: #7c3aed;
+      --if-bg: #f5f3ff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #090d16;
+        --surface: #111827;
+        --surface-2: #182234;
+        --surface-3: #1f2b42;
+        --text: #f1f5f9;
+        --text-soft: #94a3b8;
+        --border: #253249;
+        --header-bg: rgba(17, 24, 39, 0.88);
+        --code-bg: #030712;
+        --code-fg: #f8fafc;
+        --kbd-bg: #1e293b;
+        --kbd-fg: #f8fafc;
+        --kbd-border: #475569;
+        --kbd-bottom: #020617;
+        --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+
+        --excel-green: #22c55e;
+        --excel-green-soft: rgba(34, 197, 94, 0.16);
+
+        --tip-bg: rgba(234, 88, 12, 0.14);
+        --tip-border: #fb923c;
+        --tip-fg: #fed7aa;
+
+        --ok-bg: rgba(34, 197, 94, 0.16);
+        --ok-border: #22c55e;
+        --ok-fg: #86efac;
+
+        --warn-bg: rgba(234, 179, 8, 0.16);
+        --warn-border: #eab308;
+        --warn-fg: #fef08a;
+
+        --err-bg: rgba(239, 68, 68, 0.16);
+        --err-border: #ef4444;
+        --err-fg: #fca5a5;
+
+        --sum: #2dd4bf;
+        --sum-bg: rgba(20, 184, 166, 0.13);
+        --avg: #60a5fa;
+        --avg-bg: rgba(59, 130, 246, 0.13);
+        --max: #fbbf24;
+        --max-bg: rgba(245, 158, 11, 0.13);
+        --min: #f472b6;
+        --min-bg: rgba(236, 72, 153, 0.13);
+        --if: #a78bfa;
+        --if-bg: rgba(139, 92, 246, 0.14);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #182234;
+      --surface-3: #1f2b42;
+      --text: #f1f5f9;
+      --text-soft: #94a3b8;
+      --border: #253249;
+      --header-bg: rgba(17, 24, 39, 0.88);
+      --code-bg: #030712;
+      --code-fg: #f8fafc;
+      --kbd-bg: #1e293b;
+      --kbd-fg: #f8fafc;
+      --kbd-border: #475569;
+      --kbd-bottom: #020617;
+      --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+
+      --excel-green: #22c55e;
+      --excel-green-soft: rgba(34, 197, 94, 0.16);
+
+      --tip-bg: rgba(234, 88, 12, 0.14);
+      --tip-border: #fb923c;
+      --tip-fg: #fed7aa;
+
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-border: #22c55e;
+      --ok-fg: #86efac;
+
+      --warn-bg: rgba(234, 179, 8, 0.16);
+      --warn-border: #eab308;
+      --warn-fg: #fef08a;
+
+      --err-bg: rgba(239, 68, 68, 0.16);
+      --err-border: #ef4444;
+      --err-fg: #fca5a5;
+
+      --sum: #2dd4bf;
+      --sum-bg: rgba(20, 184, 166, 0.13);
+      --avg: #60a5fa;
+      --avg-bg: rgba(59, 130, 246, 0.13);
+      --max: #fbbf24;
+      --max-bg: rgba(245, 158, 11, 0.13);
+      --min: #f472b6;
+      --min-bg: rgba(236, 72, 153, 0.13);
+      --if: #a78bfa;
+      --if-bg: rgba(139, 92, 246, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", "Tahoma", "Noto Sans Arabic", "Geeza Pro", "Arial", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 16px;
+      padding-bottom: 4rem;
+    }
+
+    /* Strict LTR isolation for all Excel formulas */
+    code[dir="ltr"],
+    input[dir="ltr"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+    }
+
+    bdi { unicode-bidi: isolate; }
+
+    .ic {
+      background: var(--surface-3);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.08rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9em;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 900;
+      font-size: 1.02rem;
+      white-space: nowrap;
+    }
+
+    .logo-fx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0d9488, #10b981);
+      color: #fff;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .nav-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+    .nav-strip::-webkit-scrollbar { display: none; }
+
+    .nav-strip a {
+      text-decoration: none;
+      color: var(--text-soft);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-strip a:hover,
+    .nav-strip a.active {
+      background: var(--surface-3);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .nav-strip a[data-c="sum"]:hover, .nav-strip a[data-c="sum"].active { color: var(--sum); background: var(--sum-bg); border-color: var(--sum); }
+    .nav-strip a[data-c="avg"]:hover, .nav-strip a[data-c="avg"].active { color: var(--avg); background: var(--avg-bg); border-color: var(--avg); }
+    .nav-strip a[data-c="max"]:hover, .nav-strip a[data-c="max"].active { color: var(--max); background: var(--max-bg); border-color: var(--max); }
+    .nav-strip a[data-c="min"]:hover, .nav-strip a[data-c="min"].active { color: var(--min); background: var(--min-bg); border-color: var(--min); }
+    .nav-strip a[data-c="if"]:hover,  .nav-strip a[data-c="if"].active  { color: var(--if);  background: var(--if-bg);  border-color: var(--if); }
+
+    .theme-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.34rem 0.78rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .theme-btn:hover { border-color: var(--text-soft); }
+    .theme-btn:active { transform: scale(0.95); }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1.4rem 1rem 0;
+    }
+
+    /* Hero */
+    .hero {
+      border-radius: 22px;
+      padding: 2rem 1.7rem;
+      margin-bottom: 1.7rem;
+      background: radial-gradient(circle at 15% 20%, #14b8a6 0%, #0f766e 40%, #1e1b4b 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3.8vw, 2.3rem);
+      line-height: 1.35;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      opacity: 0.94;
+      max-width: 740px;
+    }
+
+    .hero-roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.6rem;
+      margin-top: 1.3rem;
+    }
+
+    .road-pill {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 0.55rem 0.8rem;
+      transition: transform 0.18s, background 0.18s;
+    }
+
+    .road-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .road-pill strong {
+      font-family: "Consolas", monospace;
+      font-size: 0.96rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: right;
+    }
+
+    .road-pill span {
+      font-size: 0.8rem;
+      opacity: 0.88;
+    }
+
+    /* Progress bar pill */
+    .progress-strip {
+      margin-top: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .prog-track {
+      flex: 1;
+      min-width: 140px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: #4ade80;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    section {
+      scroll-margin-top: 5.5rem;
+      margin-bottom: 1.9rem;
+    }
+
+    /* Before You Start */
+    .prep-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .sec-head h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .check-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.05rem;
+    }
+
+    .check-card .step-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--sum-bg);
+      color: var(--sum);
+      margin-bottom: 0.45rem;
+    }
+
+    .check-card h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+    .check-card p { font-size: 0.92rem; color: var(--text-soft); }
+
+    .tip-box {
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      border-right-width: 5px;
+      color: var(--tip-fg);
+      border-radius: 14px;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.94rem;
+      margin-top: 0.9rem;
+    }
+
+    .tip-box strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.98rem;
+    }
+
+    /* Function Cards */
+    .fn-card {
+      --ac: var(--sum);
+      --ac-bg: var(--sum-bg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .fn-card.c-sum { --ac: var(--sum); --ac-bg: var(--sum-bg); }
+    .fn-card.c-avg { --ac: var(--avg); --ac-bg: var(--avg-bg); }
+    .fn-card.c-max { --ac: var(--max); --ac-bg: var(--max-bg); }
+    .fn-card.c-min { --ac: var(--min); --ac-bg: var(--min-bg); }
+    .fn-card.c-if  { --ac: var(--if);  --ac-bg: var(--if-bg);  }
+
+    .fn-banner {
+      background: var(--ac-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .fn-id {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .fn-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--ac);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fn-title-group h2 { font-size: 1.3rem; font-weight: 900; line-height: 1.3; }
+    .fn-title-group .fn-tagline { font-size: 0.92rem; color: var(--text-soft); margin-top: 0.12rem; }
+
+    .fn-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .fn-code-badge {
+      background: var(--surface);
+      color: var(--ac);
+      border: 1.5px solid var(--ac);
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.78rem;
+      border-radius: 999px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .solved-pill {
+      display: none;
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      border: 1px solid var(--ok-border);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .fn-card.is-solved .solved-pill {
+      display: inline-block;
+    }
+
+    .fn-body { padding: 1.45rem 1.5rem; }
+
+    .gist-line {
+      background: var(--surface-2);
+      border-right: 4px solid var(--ac);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.96rem;
+    }
+    .gist-line strong { color: var(--ac); }
+
+    /* Ready Formula Bar */
+    .formula-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: 14px;
+      padding: 0.82rem 1.05rem;
+      margin-bottom: 1.3rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .formula-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .fx-chip {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.12rem 0.5rem;
+      border-radius: 7px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      flex-shrink: 0;
+    }
+
+    .formula-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #f8fafc;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+
+    .formula-btns { display: flex; align-items: center; gap: 0.45rem; }
+
+    .btn-copy, .btn-alt {
+      border: none;
+      border-radius: 9px;
+      padding: 0.46rem 0.88rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-copy { background: var(--ac); color: #ffffff; }
+    .btn-alt {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn-copy:hover, .btn-alt:hover { opacity: 0.9; }
+    .btn-copy:active, .btn-alt:active { transform: scale(0.95); }
+    .btn-copy.done { background: #16a34a; }
+
+    /* Two columns for breakdown + keyboard steps */
+    .fn-columns {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .fn-columns { grid-template-columns: 1fr; }
+    }
+
+    .block-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--ac);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .anatomy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .anatomy-list li {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.58rem 0.8rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+    }
+
+    .tok {
+      background: var(--ac-bg);
+      color: var(--ac);
+      border: 1px solid var(--ac);
+      font-weight: 800;
+      padding: 0.08rem 0.48rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .kbd-steps {
+      list-style: none;
+      counter-reset: kstep;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .kbd-steps li {
+      counter-increment: kstep;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.56rem 0.8rem;
+      font-size: 0.91rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .kbd-steps li::before {
+      content: counter(kstep);
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--ac);
+      color: #fff;
+      font-size: 0.77rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .keys {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.24rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+      vertical-align: middle;
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.65rem;
+      padding: 0.14rem 0.46rem;
+      font-family: "Cascadia Code", "Consolas", "Segoe UI", monospace;
+      font-size: 0.81rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--kbd-fg);
+      background: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      border-bottom: 3px solid var(--kbd-bottom);
+      border-radius: 7px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+    }
+
+    .plus { font-weight: 900; color: var(--text-soft); font-size: 0.82rem; }
+
+    /* Result & Trap Footer */
+    .fn-foot {
+      margin-top: 1.15rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0.85rem;
+    }
+    @media (max-width: 720px) { .fn-foot { grid-template-columns: 1fr; } }
+
+    .result-strip {
+      background: var(--ac-bg);
+      border: 1px dashed var(--ac);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    .result-badge {
+      background: var(--ac);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.96rem;
+      padding: 0.28rem 0.82rem;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .trap-strip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      font-size: 0.89rem;
+      color: var(--text-soft);
+    }
+    .trap-strip strong { color: var(--text); display: block; margin-bottom: 0.15rem; }
+
+    /* ================= PER-FUNCTION EXCEL SIMULATOR ================= */
+    .sim-box {
+      margin-top: 1.35rem;
+      border: 2px solid var(--ac);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sim-top {
+      background: var(--ac-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.72rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .sim-title {
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .sim-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ac);
+      display: inline-block;
+    }
+
+    .sim-mini-btns {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .sim-small-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.28rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sim-small-btn:hover {
+      border-color: var(--ac);
+      color: var(--ac);
+    }
+
+    /* Excel Formula Input Bar */
+    .excel-fx-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .cell-ref-box {
+      min-width: 48px;
+      text-align: center;
+      background: var(--surface);
+      border: 1.5px solid var(--ac);
+      color: var(--ac);
+      font-family: "Consolas", monospace;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 0.36rem 0.5rem;
+      border-radius: 8px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .fx-mark {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--text-soft);
+      padding: 0 0.2rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .sim-input {
+      flex: 1;
+      min-width: 190px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0.46rem 0.75rem;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .sim-input:focus {
+      border-color: var(--ac);
+      box-shadow: 0 0 0 3px var(--ac-bg);
+    }
+
+    .sim-run-btn {
+      background: var(--ac);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 0.48rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s, transform 0.12s;
+    }
+    .sim-run-btn:hover { opacity: 0.92; }
+    .sim-run-btn:active { transform: scale(0.96); }
+
+    /* Quick Symbol Insert Bar (great for mobile typing) */
+    .sym-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.45rem 0.85rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sym-bar::-webkit-scrollbar { display: none; }
+
+    .sym-label {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-weight: 700;
+      white-space: nowrap;
+      margin-left: 0.25rem;
+    }
+
+    .sym-key {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom: 2px solid var(--kbd-bottom);
+      border-radius: 6px;
+      padding: 0.16rem 0.55rem;
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      direction: ltr;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+      transition: background 0.12s, transform 0.1s;
+    }
+    .sym-key:hover {
+      background: var(--ac-bg);
+      border-color: var(--ac);
+      color: var(--ac);
+    }
+    .sym-key:active { transform: translateY(1px); }
+
+    /* Mini Excel Grid */
+    .sheet-scroll { overflow-x: auto; }
+
+    .excel-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--surface);
+    }
+
+    .excel-grid th, .excel-grid td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: center;
+    }
+
+    .excel-grid thead th {
+      background: var(--surface-3);
+      color: var(--text-soft);
+      font-family: "Consolas", monospace;
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 0.36rem 0.5rem;
+    }
+
+    .excel-grid .row-h {
+      background: var(--surface-3);
+      color: var(--text-soft);
+      font-family: "Consolas", monospace;
+      font-weight: 900;
+      font-size: 0.82rem;
+      width: 40px;
+    }
+
+    .excel-grid .hdr-cell {
+      background: var(--surface-2);
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .grade-cell-in {
+      width: 72px;
+      padding: 0.22rem 0.35rem;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      font-family: "Consolas", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-align: center;
+      direction: ltr;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .grade-cell-in:hover {
+      border-color: var(--border);
+      background: var(--surface-2);
+    }
+    .grade-cell-in:focus {
+      outline: none;
+      border-color: var(--ac);
+      background: var(--bg);
+    }
+
+    .target-cell {
+      position: relative;
+      background: var(--ac-bg);
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      min-width: 110px;
+      transition: background 0.2s;
+    }
+
+    .target-cell.is-active {
+      outline: 2.5px solid var(--ac);
+      outline-offset: -2px;
+    }
+
+    .target-cell.is-active::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 8px;
+      height: 8px;
+      background: var(--ac);
+      border: 1.5px solid var(--surface);
+    }
+
+    .target-placeholder {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      opacity: 0.85;
+    }
+
+    .cell-err {
+      color: var(--err-fg);
+      font-family: "Consolas", monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 900;
+    }
+
+    .pass-pill, .fail-pill {
+      display: inline-block;
+      padding: 0.16rem 0.68rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+    .pass-pill { background: var(--ok-bg); color: var(--ok-fg); }
+    .fail-pill { background: var(--err-bg); color: var(--err-fg); }
+
+    /* Feedback Strip inside Simulator */
+    .sim-feedback {
+      padding: 0.7rem 0.95rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .sim-feedback.ok {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      border-top-color: var(--ok-border);
+      font-weight: 700;
+    }
+
+    .sim-feedback.warn {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      border-top-color: var(--warn-border);
+      font-weight: 700;
+    }
+
+    .sim-feedback.err {
+      background: var(--err-bg);
+      color: var(--err-fg);
+      border-top-color: var(--err-border);
+      font-weight: 700;
+    }
+
+    .autofill-btn {
+      display: none;
+      background: var(--if);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.35rem 0.78rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .autofill-btn.show { display: inline-block; }
+
+    /* Combined Final Lab */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--excel-green);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+      padding: 0 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 1.4rem 1.1rem; }
+      .prep-box, .lab-card { padding: 1.1rem; }
+      .fn-banner, .fn-body { padding: 1.05rem; }
+      .formula-text { font-size: 0.95rem; }
+      .excel-grid th, .excel-grid td { padding: 0.4rem 0.32rem; font-size: 0.84rem; }
+      .grade-cell-in { width: 56px; font-size: 0.88rem; }
+      .sim-input { min-width: 140px; font-size: 0.94rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="التنقل السريع">
+    <div class="topbar-inner">
+      <a href="#top" class="logo">
+        <span class="logo-fx">fx</span>
+        <span>زبدة دوال الإكسل</span>
+      </a>
+
+      <div class="nav-strip" id="navStrip">
+        <a href="#before-start">قبل ما تبدأ</a>
+        <a href="#sec-sum" data-c="sum">SUM</a>
+        <a href="#sec-avg" data-c="avg">AVERAGE</a>
+        <a href="#sec-max" data-c="max">MAX</a>
+        <a href="#sec-min" data-c="min">MIN</a>
+        <a href="#sec-if" data-c="if">IF</a>
+        <a href="#sec-master">الاختبار الشامل</a>
+      </div>
+
+      <button type="button" class="theme-btn" id="themeBtn">المظهر: تلقائي</button>
+    </div>
+  </nav>
+
+  <main class="wrap" id="top">
+
+    <!-- Hero -->
+    <header class="hero">
+      <span class="hero-tag">شرح على المزاج • جدول جاهز • محاكاة كتابة بيدك لكل دالة</span>
+      <h1>افهم دوال الإكسل الخمس وطبّقهن بيدك فوراً!</h1>
+      <p>
+        كل دالة هنا وياها جدولها المرتب ومحاكاة إكسل حقيقية: تقرأ الشرح السريع، وتكتب الدالة بإيدك بشريط <code dir="ltr" style="background:rgba(255,255,255,0.18);padding:0.05rem 0.4rem;border-radius:6px;">fx</code> وتضغط Enter حتى تشوفها تشتغل گدامك!
+      </p>
+
+      <div class="hero-roadmap">
+        <a href="#sec-sum" class="road-pill"><strong>SUM</strong><span>يجمعلك الدرجات</span></a>
+        <a href="#sec-avg" class="road-pill"><strong>AVERAGE</strong><span>يطلّعلك المعدل</span></a>
+        <a href="#sec-max" class="road-pill"><strong>MAX</strong><span>يلگط أعلى درجة</span></a>
+        <a href="#sec-min" class="road-pill"><strong>MIN</strong><span>يلگط أقل درجة</span></a>
+        <a href="#sec-if" class="road-pill"><strong>IF</strong><span>يحكم ناجح لو راسب</span></a>
+      </div>
+
+      <div class="progress-strip">
+        <span id="progText">إنجازك بالتطبيق العملي: 0 من 5 دوال</span>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+    </header>
+
+    <!-- Before You Start -->
+    <section id="before-start" class="prep-box">
+      <div class="sec-head">
+        <h2>قبل ما تبدأ (3 قواعد ذهبية تمنع 90% من الأخطاء)</h2>
+      </div>
+
+      <div class="checklist">
+        <div class="check-card">
+          <span class="step-pill">القاعدة 1</span>
+          <h3>حوّل الكيبورد إنكليزي أولاً</h3>
+          <p>
+            قبل ما تكتب أي دالة، اضغط
+            <span class="keys"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd></span>
+            أو
+            <span class="keys"><kbd>Win</kbd><span class="plus">+</span><kbd>Space</kbd></span>
+            حتى تصير اللغة <code dir="ltr" class="ic">EN</code>.
+          </p>
+        </div>
+
+        <div class="check-card">
+          <span class="step-pill">القاعدة 2</span>
+          <h3>الدالة كلها بالإنكليزي</h3>
+          <p>
+            إشارة اليساوي <code dir="ltr" class="ic">=</code>، اسم الدالة، رموز الخلايا مثل <code dir="ltr" class="ic">B2:B6</code>، والأقواس كلها تنكتب بالإنكليزي دائماً.
+          </p>
+        </div>
+
+        <div class="check-card">
+          <span class="step-pill">القاعدة 3</span>
+          <h3>العربي داخل التنصيص وبس</h3>
+          <p>
+            بس الكلمات اللي تريدها تنطبع كنص مثل <code dir="ltr" class="ic">&quot;<bdi>ناجح</bdi>&quot;</code> و <code dir="ltr" class="ic">&quot;<bdi>راسب</bdi>&quot;</code> تنكتب بالعربي داخل علامتي <code dir="ltr" class="ic">&quot; &quot;</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>ملاحظة الفارزة المنقوطة بدالة IF:</strong>
+        الأساس بهذا الدليل هو <strong>الفارزة المنقوطة</strong> <code dir="ltr" class="ic">;</code>.
+        إذا كتبتها على حاسبتك بالإكسل وطلعلك خطأ، جرّب فوراً <strong>الفارزة العادية</strong> <code dir="ltr" class="ic">,</code> بدلها (حسب الإعدادات الإقليمية للجهاز). والمحاكاة الموجودة هنا تقبل الاثنين!
+      </div>
+    </section>
+
+    <!-- ================= 1. SUM ================= -->
+    <section id="sec-sum" class="fn-card c-sum" data-fn-card="SUM">
+      <div class="fn-banner">
+        <div class="fn-id">
+          <span class="fn-num">1</span>
+          <div class="fn-title-group">
+            <h2>دالة المجموع</h2>
+            <div class="fn-tagline">تجمعلك كل درجات العمود بضغطة وحدة بدل ما تحسبهن بيدك.</div>
+          </div>
+        </div>
+        <div class="fn-badges">
+          <span class="solved-pill">تم التطبيق ✓</span>
+          <span class="fn-code-badge">SUM</span>
+        </div>
+      </div>
+
+      <div class="fn-body">
+        <p class="gist-line">
+          <strong>بالبلدي:</strong> تگول للإكسل "اجمعلي كل الأرقام اللي تبدي من <code dir="ltr" class="ic">B2</code> وتنتهي بـ <code dir="ltr" class="ic">B6</code>".
+        </p>
+
+        <div class="formula-bar">
+          <div class="formula-left">
+            <span class="fx-chip">fx</span>
+            <code dir="ltr" class="formula-text">=SUM(B2:B6)</code>
+          </div>
+          <div class="formula-btns">
+            <button type="button" class="btn-copy" data-copy="=SUM(B2:B6)">نسخ الصيغة</button>
+          </div>
+        </div>
+
+        <div class="fn-columns">
+          <div>
+            <h3 class="block-title">تفصيخ الصيغة جزء جزء</h3>
+            <ul class="anatomy-list">
+              <li><code dir="ltr" class="tok">=</code><span>كلمة السر اللي تصحّي الإكسل وتگله: ترى الجاي معادلة!</span></li>
+              <li><code dir="ltr" class="tok">SUM</code><span>اسم الدالة (الجمع). عادي تكتبها كابتل أو سمول.</span></li>
+              <li><code dir="ltr" class="tok">( )</code><span>القوسين يحضنون الخلايا اللي نريد نجمعها.</span></li>
+              <li><code dir="ltr" class="tok">B2</code><span>نقطة البداية: أول درجة بالجدول (علي).</span></li>
+              <li><code dir="ltr" class="tok">:</code><span>النقطتين معناهن "إلى"، يعني كل الخلايا بين البداية والنهاية.</span></li>
+              <li><code dir="ltr" class="tok">B6</code><span>نقطة النهاية: آخر درجة بالجدول (حسين).</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="block-title">شلون تكتبها على كيبورد الحاسبة؟</h3>
+            <ol class="kbd-steps">
+              <li>أوگف بالخلية <code dir="ltr" class="ic">B7</code> وتأكد الكيبورد <code dir="ltr" class="ic">EN</code>.</li>
+              <li>اضغط <kbd>=</kbd> (بصف زر Backspace).</li>
+              <li>اكتب حروف الدالة: <span class="keys"><kbd>S</kbd><kbd>U</kbd><kbd>M</kbd></span></li>
+              <li>افتح القوس بالضغط على <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>9</kbd></span> حتى يطلع <code dir="ltr" class="ic">(</code>.</li>
+              <li>اكتب <span class="keys"><kbd>B</kbd><kbd>2</kbd></span> ثم اضغط <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>;</kbd></span> (حرف ك) لكتابة <code dir="ltr" class="ic">:</code>.</li>
+              <li>اكتب <span class="keys"><kbd>B</kbd><kbd>6</kbd></span> ثم سد القوس <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>0</kbd></span>.</li>
+              <li>اضغط <kbd>Enter</kbd> يطلع المجموع فوراً.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="fn-foot">
+          <div class="result-strip">
+            <span><strong>النتيجة المتوقعة:</strong> <code dir="ltr" class="ic">85 + 92 + 44 + 76 + 63</code></span>
+            <span class="result-badge">360</span>
+          </div>
+          <div class="trap-strip">
+            <strong>لا توگع بهذا الفخ:</strong>
+            إذا نسيت علامة <code dir="ltr" class="ic">=</code> بالبداية، الإكسل يعاملها كنص عادي وما يحسب شي.
+          </div>
+        </div>
+
+        <!-- Simulator for SUM -->
+        <div class="sim-box" data-sim="SUM">
+          <div class="sim-top">
+            <div class="sim-title"><span class="sim-dot"></span> محاكاة دالة SUM — الجدول مرتّب، اكتب الصيغة بيدك بالخلية <code dir="ltr" class="ic">B7</code></div>
+            <div class="sim-mini-btns">
+              <button type="button" class="sim-small-btn sim-hint-btn">تلميح</button>
+              <button type="button" class="sim-small-btn sim-clear-btn">مسح الخلية</button>
+            </div>
+          </div>
+
+          <div class="excel-fx-bar">
+            <span class="cell-ref-box">B7</span>
+            <span class="fx-mark">fx</span>
+            <input type="text" dir="ltr" class="sim-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الصيغة هنا مثلاً =SUM(...) واضغط Enter">
+            <button type="button" class="sim-run-btn">تنفيذ ↵</button>
+          </div>
+
+          <div class="sym-bar">
+            <span class="sym-label">رموز سريعة:</span>
+            <button type="button" class="sym-key" data-ins="=">=</button>
+            <button type="button" class="sym-key" data-ins="(">(</button>
+            <button type="button" class="sym-key" data-ins=")">)</button>
+            <button type="button" class="sym-key" data-ins=":">:</button>
+            <button type="button" class="sym-key" data-ins="B2:B6">B2:B6</button>
+          </div>
+
+          <div class="sheet-scroll">
+            <table class="excel-grid">
+              <thead>
+                <tr><th class="row-h"></th><th>A</th><th>B</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="row-h">1</td><td class="hdr-cell">اسم الطالب</td><td class="hdr-cell">الدرجة</td></tr>
+                <tr><td class="row-h">2</td><td>علي</td><td><input type="number" class="grade-cell-in" data-row="2" value="85"></td></tr>
+                <tr><td class="row-h">3</td><td>زهراء</td><td><input type="number" class="grade-cell-in" data-row="3" value="92"></td></tr>
+                <tr><td class="row-h">4</td><td>مصطفى</td><td><input type="number" class="grade-cell-in" data-row="4" value="44"></td></tr>
+                <tr><td class="row-h">5</td><td>فاطمة</td><td><input type="number" class="grade-cell-in" data-row="5" value="76"></td></tr>
+                <tr><td class="row-h">6</td><td>حسين</td><td><input type="number" class="grade-cell-in" data-row="6" value="63"></td></tr>
+                <tr>
+                  <td class="row-h">7</td>
+                  <td class="hdr-cell">المجموع (SUM)</td>
+                  <td class="target-cell is-active" data-target="B7"><span class="target-placeholder">اكتب الصيغة فوق ↑</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sim-feedback">
+            <span class="fb-msg">تقدر حتى تعدّل أي درجة بالعمود B بعد ما تكتب الصيغة وتشوف المجموع يتحدث تلقائياً!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. AVERAGE ================= -->
+    <section id="sec-avg" class="fn-card c-avg" data-fn-card="AVERAGE">
+      <div class="fn-banner">
+        <div class="fn-id">
+          <span class="fn-num">2</span>
+          <div class="fn-title-group">
+            <h2>دالة المتوسط الحسابي (المعدل)</h2>
+            <div class="fn-tagline">تجمع الدرجات وتقسّمهن على عدد الطلاب أوتوماتيكياً وتنطيك المعدل.</div>
+          </div>
+        </div>
+        <div class="fn-badges">
+          <span class="solved-pill">تم التطبيق ✓</span>
+          <span class="fn-code-badge">AVERAGE</span>
+        </div>
+      </div>
+
+      <div class="fn-body">
+        <p class="gist-line">
+          <strong>بالبلدي:</strong> بدل ما تسوي <code dir="ltr" class="ic">SUM</code> وترجع تقسّم على 5، دالة <code dir="ltr" class="ic">AVERAGE</code> تخلصلك الشغلتين بخطوة وحدة.
+        </p>
+
+        <div class="formula-bar">
+          <div class="formula-left">
+            <span class="fx-chip">fx</span>
+            <code dir="ltr" class="formula-text">=AVERAGE(B2:B6)</code>
+          </div>
+          <div class="formula-btns">
+            <button type="button" class="btn-copy" data-copy="=AVERAGE(B2:B6)">نسخ الصيغة</button>
+          </div>
+        </div>
+
+        <div class="fn-columns">
+          <div>
+            <h3 class="block-title">تفصيخ الصيغة جزء جزء</h3>
+            <ul class="anatomy-list">
+              <li><code dir="ltr" class="tok">=</code><span>بداية المعادلة.</span></li>
+              <li><code dir="ltr" class="tok">AVERAGE</code><span>تعني "المعدل" أو "المتوسط الحسابي".</span></li>
+              <li><code dir="ltr" class="tok">( )</code><span>الأقواس اللي تحصر نطاق الدرجات.</span></li>
+              <li><code dir="ltr" class="tok">B2:B6</code><span>كل الدرجات من أول طالب لآخر طالب (5 خلايا).</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="block-title">شلون تكتبها على كيبورد الحاسبة؟</h3>
+            <ol class="kbd-steps">
+              <li>أوگف بالخلية <code dir="ltr" class="ic">B7</code> والكيبورد <code dir="ltr" class="ic">EN</code>.</li>
+              <li>اضغط <kbd>=</kbd>.</li>
+              <li>اكتب الكلمة كاملة: <span class="keys"><kbd>A</kbd><kbd>V</kbd><kbd>E</kbd><kbd>R</kbd><kbd>A</kbd><kbd>G</kbd><kbd>E</kbd></span></li>
+              <li>افتح القوس: <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>9</kbd></span></li>
+              <li>اكتب <span class="keys"><kbd>B</kbd><kbd>2</kbd></span> ثم اضغط <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>;</kbd></span> للنقطتين <code dir="ltr" class="ic">:</code>.</li>
+              <li>اكتب <span class="keys"><kbd>B</kbd><kbd>6</kbd></span> ثم سد القوس <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>0</kbd></span>.</li>
+              <li>اضغط <kbd>Enter</kbd> يطلعلك المعدل مباشرة.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="fn-foot">
+          <div class="result-strip">
+            <span><strong>النتيجة المتوقعة:</strong> <code dir="ltr" class="ic">360 ÷ 5</code> طلاب</span>
+            <span class="result-badge">72</span>
+          </div>
+          <div class="trap-strip">
+            <strong>انتبه للإملاء:</strong>
+            أكثر خطأ يتكرر هو كتابة <code dir="ltr" class="ic">AVRAGE</code> بدون حرف E. احفظها: <code dir="ltr" class="ic">AV-ER-AGE</code>.
+          </div>
+        </div>
+
+        <!-- Simulator for AVERAGE -->
+        <div class="sim-box" data-sim="AVERAGE">
+          <div class="sim-top">
+            <div class="sim-title"><span class="sim-dot"></span> محاكاة دالة AVERAGE — اكتب الصيغة بيدك بالخلية <code dir="ltr" class="ic">B7</code></div>
+            <div class="sim-mini-btns">
+              <button type="button" class="sim-small-btn sim-hint-btn">تلميح</button>
+              <button type="button" class="sim-small-btn sim-clear-btn">مسح الخلية</button>
+            </div>
+          </div>
+
+          <div class="excel-fx-bar">
+            <span class="cell-ref-box">B7</span>
+            <span class="fx-mark">fx</span>
+            <input type="text" dir="ltr" class="sim-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الصيغة هنا واضغط Enter">
+            <button type="button" class="sim-run-btn">تنفيذ ↵</button>
+          </div>
+
+          <div class="sym-bar">
+            <span class="sym-label">رموز سريعة:</span>
+            <button type="button" class="sym-key" data-ins="=">=</button>
+            <button type="button" class="sym-key" data-ins="(">(</button>
+            <button type="button" class="sym-key" data-ins=")">)</button>
+            <button type="button" class="sym-key" data-ins=":">:</button>
+            <button type="button" class="sym-key" data-ins="B2:B6">B2:B6</button>
+          </div>
+
+          <div class="sheet-scroll">
+            <table class="excel-grid">
+              <thead>
+                <tr><th class="row-h"></th><th>A</th><th>B</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="row-h">1</td><td class="hdr-cell">اسم الطالب</td><td class="hdr-cell">الدرجة</td></tr>
+                <tr><td class="row-h">2</td><td>علي</td><td><input type="number" class="grade-cell-in" data-row="2" value="85"></td></tr>
+                <tr><td class="row-h">3</td><td>زهراء</td><td><input type="number" class="grade-cell-in" data-row="3" value="92"></td></tr>
+                <tr><td class="row-h">4</td><td>مصطفى</td><td><input type="number" class="grade-cell-in" data-row="4" value="44"></td></tr>
+                <tr><td class="row-h">5</td><td>فاطمة</td><td><input type="number" class="grade-cell-in" data-row="5" value="76"></td></tr>
+                <tr><td class="row-h">6</td><td>حسين</td><td><input type="number" class="grade-cell-in" data-row="6" value="63"></td></tr>
+                <tr>
+                  <td class="row-h">7</td>
+                  <td class="hdr-cell">المعدل (AVERAGE)</td>
+                  <td class="target-cell is-active" data-target="B7"><span class="target-placeholder">اكتب الصيغة فوق ↑</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sim-feedback">
+            <span class="fb-msg">جرّب تكتب دالة المعدل بشريط <code dir="ltr" class="ic">fx</code> بالأعلى واضغط Enter.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. MAX ================= -->
+    <section id="sec-max" class="fn-card c-max" data-fn-card="MAX">
+      <div class="fn-banner">
+        <div class="fn-id">
+          <span class="fn-num">3</span>
+          <div class="fn-title-group">
+            <h2>دالة أكبر قيمة (أعلى درجة)</h2>
+            <div class="fn-tagline">تفتر على كل الدرجات وتجيبلك "الأول على الصف" بأقل من ثانية.</div>
+          </div>
+        </div>
+        <div class="fn-badges">
+          <span class="solved-pill">تم التطبيق ✓</span>
+          <span class="fn-code-badge">MAX</span>
+        </div>
+      </div>
+
+      <div class="fn-body">
+        <p class="gist-line">
+          <strong>بالبلدي:</strong> مثل المراقب اللي يدور بالورق ويسحبلك أكبر رقم موجود بالنطاق.
+        </p>
+
+        <div class="formula-bar">
+          <div class="formula-left">
+            <span class="fx-chip">fx</span>
+            <code dir="ltr" class="formula-text">=MAX(B2:B6)</code>
+          </div>
+          <div class="formula-btns">
+            <button type="button" class="btn-copy" data-copy="=MAX(B2:B6)">نسخ الصيغة</button>
+          </div>
+        </div>
+
+        <div class="fn-columns">
+          <div>
+            <h3 class="block-title">تفصيخ الصيغة جزء جزء</h3>
+            <ul class="anatomy-list">
+              <li><code dir="ltr" class="tok">=</code><span>يبدأ الصيغة.</span></li>
+              <li><code dir="ltr" class="tok">MAX</code><span>اختصار Maximum، يعني "الحد الأقصى / الأكبر".</span></li>
+              <li><code dir="ltr" class="tok">( )</code><span>الأقواس الحاضنة للنطاق.</span></li>
+              <li><code dir="ltr" class="tok">B2:B6</code><span>منطقة البحث عن أعلى درجة.</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="block-title">شلون تكتبها على كيبورد الحاسبة؟</h3>
+            <ol class="kbd-steps">
+              <li>اختر الخلية <code dir="ltr" class="ic">B7</code> وتأكد اللغة <code dir="ltr" class="ic">EN</code>.</li>
+              <li>اضغط <kbd>=</kbd> ثم اكتب <span class="keys"><kbd>M</kbd><kbd>A</kbd><kbd>X</kbd></span>.</li>
+              <li>افتح القوس: <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>9</kbd></span></li>
+              <li>اكتب <span class="keys"><kbd>B</kbd><kbd>2</kbd></span> ثم <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>;</kbd></span> للنقطتين <code dir="ltr" class="ic">:</code> ثم <span class="keys"><kbd>B</kbd><kbd>6</kbd></span>.</li>
+              <li>سد القوس: <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>0</kbd></span></li>
+              <li>اضغط <kbd>Enter</kbd> لتظهر أعلى درجة.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="fn-foot">
+          <div class="result-strip">
+            <span><strong>النتيجة المتوقعة:</strong> أعلى رقم من <code dir="ltr" class="ic">85, 92, 44, 76, 63</code></span>
+            <span class="result-badge">92 (زهراء)</span>
+          </div>
+          <div class="trap-strip">
+            <strong>معلومة سريعة:</strong>
+            <code dir="ltr" class="ic">MAX</code> تتجاهل الخلايا الفارغة والنصوص، وتقارن الأرقام فقط.
+          </div>
+        </div>
+
+        <!-- Simulator for MAX -->
+        <div class="sim-box" data-sim="MAX">
+          <div class="sim-top">
+            <div class="sim-title"><span class="sim-dot"></span> محاكاة دالة MAX — اكتب الصيغة بيدك بالخلية <code dir="ltr" class="ic">B7</code></div>
+            <div class="sim-mini-btns">
+              <button type="button" class="sim-small-btn sim-hint-btn">تلميح</button>
+              <button type="button" class="sim-small-btn sim-clear-btn">مسح الخلية</button>
+            </div>
+          </div>
+
+          <div class="excel-fx-bar">
+            <span class="cell-ref-box">B7</span>
+            <span class="fx-mark">fx</span>
+            <input type="text" dir="ltr" class="sim-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الصيغة هنا واضغط Enter">
+            <button type="button" class="sim-run-btn">تنفيذ ↵</button>
+          </div>
+
+          <div class="sym-bar">
+            <span class="sym-label">رموز سريعة:</span>
+            <button type="button" class="sym-key" data-ins="=">=</button>
+            <button type="button" class="sym-key" data-ins="(">(</button>
+            <button type="button" class="sym-key" data-ins=")">)</button>
+            <button type="button" class="sym-key" data-ins=":">:</button>
+            <button type="button" class="sym-key" data-ins="B2:B6">B2:B6</button>
+          </div>
+
+          <div class="sheet-scroll">
+            <table class="excel-grid">
+              <thead>
+                <tr><th class="row-h"></th><th>A</th><th>B</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="row-h">1</td><td class="hdr-cell">اسم الطالب</td><td class="hdr-cell">الدرجة</td></tr>
+                <tr><td class="row-h">2</td><td>علي</td><td><input type="number" class="grade-cell-in" data-row="2" value="85"></td></tr>
+                <tr><td class="row-h">3</td><td>زهراء</td><td><input type="number" class="grade-cell-in" data-row="3" value="92"></td></tr>
+                <tr><td class="row-h">4</td><td>مصطفى</td><td><input type="number" class="grade-cell-in" data-row="4" value="44"></td></tr>
+                <tr><td class="row-h">5</td><td>فاطمة</td><td><input type="number" class="grade-cell-in" data-row="5" value="76"></td></tr>
+                <tr><td class="row-h">6</td><td>حسين</td><td><input type="number" class="grade-cell-in" data-row="6" value="63"></td></tr>
+                <tr>
+                  <td class="row-h">7</td>
+                  <td class="hdr-cell">أعلى درجة (MAX)</td>
+                  <td class="target-cell is-active" data-target="B7"><span class="target-placeholder">اكتب الصيغة فوق ↑</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sim-feedback">
+            <span class="fb-msg">اكتب دالة استخراج أكبر درجة بالعمود B، وجرّب تغيّر درجة علي إلى 99 وشوف النتيجة!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. MIN ================= -->
+    <section id="sec-min" class="fn-card c-min" data-fn-card="MIN">
+      <div class="fn-banner">
+        <div class="fn-id">
+          <span class="fn-num">4</span>
+          <div class="fn-title-group">
+            <h2>دالة أصغر قيمة (أقل درجة)</h2>
+            <div class="fn-tagline">عكس MAX بالضبط؛ تلگطلك أصغر رقم موجود بين الدرجات.</div>
+          </div>
+        </div>
+        <div class="fn-badges">
+          <span class="solved-pill">تم التطبيق ✓</span>
+          <span class="fn-code-badge">MIN</span>
+        </div>
+      </div>
+
+      <div class="fn-body">
+        <p class="gist-line">
+          <strong>بالبلدي:</strong> تفيدك بسرعة حتى تعرف أقل درجة بالصف وتنتبه للطلاب اللي يحتاجون مساعدة.
+        </p>
+
+        <div class="formula-bar">
+          <div class="formula-left">
+            <span class="fx-chip">fx</span>
+            <code dir="ltr" class="formula-text">=MIN(B2:B6)</code>
+          </div>
+          <div class="formula-btns">
+            <button type="button" class="btn-copy" data-copy="=MIN(B2:B6)">نسخ الصيغة</button>
+          </div>
+        </div>
+
+        <div class="fn-columns">
+          <div>
+            <h3 class="block-title">تفصيخ الصيغة جزء جزء</h3>
+            <ul class="anatomy-list">
+              <li><code dir="ltr" class="tok">=</code><span>إشارة بدء الدالة.</span></li>
+              <li><code dir="ltr" class="tok">MIN</code><span>اختصار Minimum، يعني "الحد الأدنى / الأصغر".</span></li>
+              <li><code dir="ltr" class="tok">( )</code><span>الأقواس الخاصة بالنطاق.</span></li>
+              <li><code dir="ltr" class="tok">B2:B6</code><span>نفس نطاق درجات الطلاب من <code dir="ltr" class="ic">B2</code> إلى <code dir="ltr" class="ic">B6</code>.</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="block-title">شلون تكتبها على كيبورد الحاسبة؟</h3>
+            <ol class="kbd-steps">
+              <li>اختر الخلية <code dir="ltr" class="ic">B7</code> وتأكد اللغة إنكليزية.</li>
+              <li>اضغط <kbd>=</kbd> ثم اكتب <span class="keys"><kbd>M</kbd><kbd>I</kbd><kbd>N</kbd></span>.</li>
+              <li>افتح القوس: <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>9</kbd></span></li>
+              <li>اكتب <span class="keys"><kbd>B</kbd><kbd>2</kbd></span> ثم <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>;</kbd></span> للنقطتين <code dir="ltr" class="ic">:</code> ثم <span class="keys"><kbd>B</kbd><kbd>6</kbd></span>.</li>
+              <li>سد القوس: <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>0</kbd></span></li>
+              <li>اضغط <kbd>Enter</kbd> لعرض أقل درجة.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="fn-foot">
+          <div class="result-strip">
+            <span><strong>النتيجة المتوقعة:</strong> أقل رقم من <code dir="ltr" class="ic">85, 92, 44, 76, 63</code></span>
+            <span class="result-badge">44 (مصطفى)</span>
+          </div>
+          <div class="trap-strip">
+            <strong>ملاحظة ذكية:</strong>
+            إذا خليت خلية فارغة، <code dir="ltr" class="ic">MIN</code> ما تحسبها صفر. بس إذا كتبت <code dir="ltr" class="ic">0</code> بإيدك، راح تعتبره أصغر قيمة.
+          </div>
+        </div>
+
+        <!-- Simulator for MIN -->
+        <div class="sim-box" data-sim="MIN">
+          <div class="sim-top">
+            <div class="sim-title"><span class="sim-dot"></span> محاكاة دالة MIN — اكتب الصيغة بيدك بالخلية <code dir="ltr" class="ic">B7</code></div>
+            <div class="sim-mini-btns">
+              <button type="button" class="sim-small-btn sim-hint-btn">تلميح</button>
+              <button type="button" class="sim-small-btn sim-clear-btn">مسح الخلية</button>
+            </div>
+          </div>
+
+          <div class="excel-fx-bar">
+            <span class="cell-ref-box">B7</span>
+            <span class="fx-mark">fx</span>
+            <input type="text" dir="ltr" class="sim-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الصيغة هنا واضغط Enter">
+            <button type="button" class="sim-run-btn">تنفيذ ↵</button>
+          </div>
+
+          <div class="sym-bar">
+            <span class="sym-label">رموز سريعة:</span>
+            <button type="button" class="sym-key" data-ins="=">=</button>
+            <button type="button" class="sym-key" data-ins="(">(</button>
+            <button type="button" class="sym-key" data-ins=")">)</button>
+            <button type="button" class="sym-key" data-ins=":">:</button>
+            <button type="button" class="sym-key" data-ins="B2:B6">B2:B6</button>
+          </div>
+
+          <div class="sheet-scroll">
+            <table class="excel-grid">
+              <thead>
+                <tr><th class="row-h"></th><th>A</th><th>B</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="row-h">1</td><td class="hdr-cell">اسم الطالب</td><td class="hdr-cell">الدرجة</td></tr>
+                <tr><td class="row-h">2</td><td>علي</td><td><input type="number" class="grade-cell-in" data-row="2" value="85"></td></tr>
+                <tr><td class="row-h">3</td><td>زهراء</td><td><input type="number" class="grade-cell-in" data-row="3" value="92"></td></tr>
+                <tr><td class="row-h">4</td><td>مصطفى</td><td><input type="number" class="grade-cell-in" data-row="4" value="44"></td></tr>
+                <tr><td class="row-h">5</td><td>فاطمة</td><td><input type="number" class="grade-cell-in" data-row="5" value="76"></td></tr>
+                <tr><td class="row-h">6</td><td>حسين</td><td><input type="number" class="grade-cell-in" data-row="6" value="63"></td></tr>
+                <tr>
+                  <td class="row-h">7</td>
+                  <td class="hdr-cell">أقل درجة (MIN)</td>
+                  <td class="target-cell is-active" data-target="B7"><span class="target-placeholder">اكتب الصيغة فوق ↑</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sim-feedback">
+            <span class="fb-msg">اكتب دالة أصغر قيمة بشريط <code dir="ltr" class="ic">fx</code> واضغط Enter.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. IF ================= -->
+    <section id="sec-if" class="fn-card c-if" data-fn-card="IF">
+      <div class="fn-banner">
+        <div class="fn-id">
+          <span class="fn-num">5</span>
+          <div class="fn-title-group">
+            <h2>دالة الشرط (النجاح والرسوب)</h2>
+            <div class="fn-tagline">القاضي الذكي بالإكسل: يسأل سؤال، وبناءً على الجواب يكتب "ناجح" أو "راسب".</div>
+          </div>
+        </div>
+        <div class="fn-badges">
+          <span class="solved-pill">تم التطبيق ✓</span>
+          <span class="fn-code-badge">IF</span>
+        </div>
+      </div>
+
+      <div class="fn-body">
+        <p class="gist-line">
+          <strong>بالبلدي:</strong> تگول للإكسل: "شوف درجة علي (<code dir="ltr" class="ic">B2</code>).. إذا چانت 50 وفوگ اكتبله <strong>ناجح</strong>، وإذا أقل اكتبله <strong>راسب</strong>".
+        </p>
+
+        <div class="formula-bar">
+          <div class="formula-left">
+            <span class="fx-chip">fx</span>
+            <code dir="ltr" class="formula-text" id="ifMainFormula">=IF(B2&gt;=50;&quot;<bdi>ناجح</bdi>&quot;;&quot;<bdi>راسب</bdi>&quot;)</code>
+          </div>
+          <div class="formula-btns">
+            <button type="button" class="btn-alt" id="ifSepBtn" title="تبديل بين الفارزة المنقوطة والفاصلة العادية">جرّب بالفاصلة ,</button>
+            <button type="button" class="btn-copy" id="ifCopyBtn" data-copy='=IF(B2>=50;"ناجح";"راسب")'>نسخ الصيغة</button>
+          </div>
+        </div>
+
+        <div class="fn-columns">
+          <div>
+            <h3 class="block-title">تفصيخ الصيغة (3 أجزاء بس!)</h3>
+            <ul class="anatomy-list">
+              <li><code dir="ltr" class="tok">=IF</code><span>معناها "إذا" — بداية الدالة الشرطية.</span></li>
+              <li><code dir="ltr" class="tok">B2&gt;=50</code><span><strong>الجزء 1 (السؤال):</strong> هل درجة الخلية <code dir="ltr" class="ic">B2</code> أكبر أو تساوي 50؟</span></li>
+              <li><code dir="ltr" class="tok">;</code><span><strong>الفارزة المنقوطة (الأساس):</strong> تفصل بين أجزاء الدالة. (إذا ما اشتغلت بدّلها إلى <code dir="ltr" class="ic">,</code>).</span></li>
+              <li><code dir="ltr" class="tok">&quot;<bdi>ناجح</bdi>&quot;</code><span><strong>الجزء 2 (إذا إي):</strong> ينطبع هذا الكلام إذا الشرط صح.</span></li>
+              <li><code dir="ltr" class="tok">&quot;<bdi>راسب</bdi>&quot;</code><span><strong>الجزء 3 (إذا لا):</strong> ينطبع هذا الكلام إذا الشرط خطأ.</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="block-title">شلون تكتبها على كيبورد الحاسبة؟</h3>
+            <ol class="kbd-steps">
+              <li>أوگف بالخلية <code dir="ltr" class="ic">C2</code> (بصف علي) والكيبورد <code dir="ltr" class="ic">EN</code>.</li>
+              <li>اضغط <kbd>=</kbd> ثم اكتب <span class="keys"><kbd>I</kbd><kbd>F</kbd></span>.</li>
+              <li>افتح القوس: <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>9</kbd></span></li>
+              <li>اكتب <span class="keys"><kbd>B</kbd><kbd>2</kbd></span> ثم اضغط <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>.</kbd></span> (حرف ز) لكتابة <code dir="ltr" class="ic">&gt;</code> ثم <kbd>=</kbd> ثم <span class="keys"><kbd>5</kbd><kbd>0</kbd></span>.</li>
+              <li>اضغط <kbd>;</kbd> (حرف ك <strong>بدون Shift</strong>) للفارزة المنقوطة الأولى <span style="color:var(--text-soft);font-size:0.84rem;">(أو <kbd>,</kbd> كبديل)</span>.</li>
+              <li>اضغط <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>'</kbd></span> (حرف ط) لفتح <code dir="ltr" class="ic">&quot;</code>، بدّل عربي <span class="keys"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd></span> واكتب <strong>ناجح</strong>، رجّع إنكليزي وسد التنصيص <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>'</kbd></span>.</li>
+              <li>اضغط <kbd>;</kbd> للفارزة المنقوطة الثانية (أو <kbd>,</kbd>).</li>
+              <li>اضغط <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>'</kbd></span>، بدّل عربي واكتب <strong>راسب</strong>، رجّع إنكليزي وسد التنصيص <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>'</kbd></span>.</li>
+              <li>سد القوس <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>0</kbd></span> واضغط <kbd>Enter</kbd>.</li>
+              <li>لباقي الطلاب (<code dir="ltr" class="ic">C3:C6</code>): اسحب المربع الصغير بزاوية <code dir="ltr" class="ic">C2</code> للأسفل!</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <strong>إذا طلعتلك رسالة خطأ بدالة IF على الإكسل:</strong>
+          1) بدّل الفارزة المنقوطة <code dir="ltr" class="ic">;</code> إلى الفاصلة العادية <code dir="ltr" class="ic">,</code> لتصير:
+          <code dir="ltr" class="ic">=IF(B2&gt;=50,&quot;<bdi>ناجح</bdi>&quot;,&quot;<bdi>راسب</bdi>&quot;)</code><br>
+          2) تأكد إن علامات التنصيص <code dir="ltr" class="ic">&quot; &quot;</code> كتبتها والكيبورد إنكليزي.
+        </div>
+
+        <div class="fn-foot">
+          <div class="result-strip">
+            <span><strong>النتيجة المتوقعة:</strong> علي (<code dir="ltr" class="ic">85</code>) ومصطفى (<code dir="ltr" class="ic">44</code>)</span>
+            <span class="result-badge">85 ← ناجح | 44 ← راسب</span>
+          </div>
+          <div class="trap-strip">
+            <strong>ليش <code dir="ltr" class="ic">&gt;=</code> مو بس <code dir="ltr" class="ic">&gt;</code>؟</strong>
+            لأن لو كتبت <code dir="ltr" class="ic">B2&gt;50</code> فالطالب اللي ياخذ 50 بالضبط يطلع راسب! اليساوي تضمنله النجاح.
+          </div>
+        </div>
+
+        <!-- Simulator for IF -->
+        <div class="sim-box" data-sim="IF">
+          <div class="sim-top">
+            <div class="sim-title"><span class="sim-dot"></span> محاكاة دالة IF — اختار أي خلية بالعمود C (نبدأ بـ <code dir="ltr" class="ic">C2</code>) واكتب الصيغة بيدك</div>
+            <div class="sim-mini-btns">
+              <button type="button" class="sim-small-btn sim-hint-btn">تلميح</button>
+              <button type="button" class="sim-small-btn sim-clear-btn">مسح الكل</button>
+            </div>
+          </div>
+
+          <div class="excel-fx-bar">
+            <span class="cell-ref-box">C2</span>
+            <span class="fx-mark">fx</span>
+            <input type="text" dir="ltr" class="sim-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder='اكتب هنا مثلاً =IF(B2>=50;"ناجح";"راسب")'>
+            <button type="button" class="sim-run-btn">تنفيذ ↵</button>
+          </div>
+
+          <div class="sym-bar">
+            <span class="sym-label">رموز سريعة:</span>
+            <button type="button" class="sym-key" data-ins="=">=</button>
+            <button type="button" class="sym-key" data-ins="(">(</button>
+            <button type="button" class="sym-key" data-ins=")">)</button>
+            <button type="button" class="sym-key" data-ins=">=">&gt;=</button>
+            <button type="button" class="sym-key" data-ins=";">;</button>
+            <button type="button" class="sym-key" data-ins=",">,</button>
+            <button type="button" class="sym-key" data-ins='"'>&quot;</button>
+            <button type="button" class="sym-key" data-ins='"ناجح"'>&quot;ناجح&quot;</button>
+            <button type="button" class="sym-key" data-ins='"راسب"'>&quot;راسب&quot;</button>
+          </div>
+
+          <div class="sheet-scroll">
+            <table class="excel-grid">
+              <thead>
+                <tr><th class="row-h"></th><th>A</th><th>B</th><th>C</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="row-h">1</td><td class="hdr-cell">اسم الطالب</td><td class="hdr-cell">الدرجة</td><td class="hdr-cell">النتيجة (IF)</td></tr>
+                <tr>
+                  <td class="row-h">2</td><td>علي</td>
+                  <td><input type="number" class="grade-cell-in" data-row="2" value="85"></td>
+                  <td class="target-cell is-active" data-target="C2" data-row="2"><span class="target-placeholder">اكتب صيغة C2 ↑</span></td>
+                </tr>
+                <tr>
+                  <td class="row-h">3</td><td>زهراء</td>
+                  <td><input type="number" class="grade-cell-in" data-row="3" value="92"></td>
+                  <td class="target-cell" data-target="C3" data-row="3"><span class="target-placeholder">—</span></td>
+                </tr>
+                <tr>
+                  <td class="row-h">4</td><td>مصطفى</td>
+                  <td><input type="number" class="grade-cell-in" data-row="4" value="44"></td>
+                  <td class="target-cell" data-target="C4" data-row="4"><span class="target-placeholder">—</span></td>
+                </tr>
+                <tr>
+                  <td class="row-h">5</td><td>فاطمة</td>
+                  <td><input type="number" class="grade-cell-in" data-row="5" value="76"></td>
+                  <td class="target-cell" data-target="C5" data-row="5"><span class="target-placeholder">—</span></td>
+                </tr>
+                <tr>
+                  <td class="row-h">6</td><td>حسين</td>
+                  <td><input type="number" class="grade-cell-in" data-row="6" value="63"></td>
+                  <td class="target-cell" data-target="C6" data-row="6"><span class="target-placeholder">—</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sim-feedback">
+            <span class="fb-msg">اكتب صيغة النجاح والرسوب للخلية <code dir="ltr" class="ic">C2</code> (بالفارزة المنقوطة <code dir="ltr" class="ic">;</code> أو العادية <code dir="ltr" class="ic">,</code>)، وبعدها تقدر تسحبها للبقية!</span>
+            <button type="button" class="autofill-btn" id="ifAutofillBtn">اسحب للأسفل (تعبئة C3:C6) ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMBINED MASTER PRACTICE SHEET ================= -->
+    <section id="sec-master" class="lab-card">
+      <div class="sec-head">
+        <div>
+          <h2>ورقة الاختبار الشامل (كل الدوال الخمس بجدول واحد!)</h2>
+          <p style="color: var(--text-soft); font-size: 0.92rem;">
+            هنا جدول إكسل كامل ومرتّب: اضغط على أي خلية ملوّنة (<code dir="ltr" class="ic">B7</code>، <code dir="ltr" class="ic">B8</code>، <code dir="ltr" class="ic">B9</code>، <code dir="ltr" class="ic">B10</code>، أو <code dir="ltr" class="ic">C2:C6</code>) واكتب صيغتها بيدك مثل الامتحان العملي!
+          </p>
+        </div>
+        <div class="sim-mini-btns">
+          <button type="button" class="sim-small-btn" id="masterRandom">غيّر الدرجات عشوائياً</button>
+          <button type="button" class="sim-small-btn" id="masterReset">تصفير الورقة</button>
+        </div>
+      </div>
+
+      <div class="sim-box" id="masterSim" style="--ac: var(--excel-green); --ac-bg: var(--excel-green-soft); margin-top: 0.5rem;">
+        <div class="excel-fx-bar">
+          <span class="cell-ref-box" id="mCellRef">B7</span>
+          <span class="fx-mark">fx</span>
+          <input type="text" dir="ltr" class="sim-input" id="mInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اضغط على أي خلية ملوّنة واكتب دالتها هنا...">
+          <button type="button" class="sim-run-btn" id="mRunBtn">تنفيذ ↵</button>
+        </div>
+
+        <div class="sym-bar" id="mSymBar">
+          <span class="sym-label">رموز سريعة:</span>
+          <button type="button" class="sym-key" data-ins="=">=</button>
+          <button type="button" class="sym-key" data-ins="(">(</button>
+          <button type="button" class="sym-key" data-ins=")">)</button>
+          <button type="button" class="sym-key" data-ins=":">:</button>
+          <button type="button" class="sym-key" data-ins=";">;</button>
+          <button type="button" class="sym-key" data-ins=",">,</button>
+          <button type="button" class="sym-key" data-ins=">=">&gt;=</button>
+          <button type="button" class="sym-key" data-ins='"'>&quot;</button>
+          <button type="button" class="sym-key" data-ins="B2:B6">B2:B6</button>
+        </div>
+
+        <div class="sheet-scroll">
+          <table class="excel-grid">
+            <thead>
+              <tr><th class="row-h"></th><th>A</th><th>B</th><th>C</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="row-h">1</td><td class="hdr-cell">اسم الطالب</td><td class="hdr-cell">الدرجة</td><td class="hdr-cell">الحالة (IF)</td></tr>
+              <tr>
+                <td class="row-h">2</td><td>علي</td>
+                <td><input type="number" class="grade-cell-in m-grade" data-row="2" value="85"></td>
+                <td class="target-cell m-target" data-cell="C2" data-expect="IF" data-row="2"><span class="target-placeholder">C2 (IF)</span></td>
+              </tr>
+              <tr>
+                <td class="row-h">3</td><td>زهراء</td>
+                <td><input type="number" class="grade-cell-in m-grade" data-row="3" value="92"></td>
+                <td class="target-cell m-target" data-cell="C3" data-expect="IF" data-row="3"><span class="target-placeholder">C3 (IF)</span></td>
+              </tr>
+              <tr>
+                <td class="row-h">4</td><td>مصطفى</td>
+                <td><input type="number" class="grade-cell-in m-grade" data-row="4" value="44"></td>
+                <td class="target-cell m-target" data-cell="C4" data-expect="IF" data-row="4"><span class="target-placeholder">C4 (IF)</span></td>
+              </tr>
+              <tr>
+                <td class="row-h">5</td><td>فاطمة</td>
+                <td><input type="number" class="grade-cell-in m-grade" data-row="5" value="76"></td>
+                <td class="target-cell m-target" data-cell="C5" data-expect="IF" data-row="5"><span class="target-placeholder">C5 (IF)</span></td>
+              </tr>
+              <tr>
+                <td class="row-h">6</td><td>حسين</td>
+                <td><input type="number" class="grade-cell-in m-grade" data-row="6" value="63"></td>
+                <td class="target-cell m-target" data-cell="C6" data-expect="IF" data-row="6"><span class="target-placeholder">C6 (IF)</span></td>
+              </tr>
+              <tr>
+                <td class="row-h">7</td><td class="hdr-cell">المجموع (SUM)</td>
+                <td class="target-cell m-target is-active" data-cell="B7" data-expect="SUM"><span class="target-placeholder">اضغط واكتب SUM</span></td>
+                <td style="background:var(--surface-2);"></td>
+              </tr>
+              <tr>
+                <td class="row-h">8</td><td class="hdr-cell">المعدل (AVERAGE)</td>
+                <td class="target-cell m-target" data-cell="B8" data-expect="AVERAGE"><span class="target-placeholder">اضغط واكتب AVERAGE</span></td>
+                <td style="background:var(--surface-2);"></td>
+              </tr>
+              <tr>
+                <td class="row-h">9</td><td class="hdr-cell">أعلى درجة (MAX)</td>
+                <td class="target-cell m-target" data-cell="B9" data-expect="MAX"><span class="target-placeholder">اضغط واكتب MAX</span></td>
+                <td style="background:var(--surface-2);"></td>
+              </tr>
+              <tr>
+                <td class="row-h">10</td><td class="hdr-cell">أقل درجة (MIN)</td>
+                <td class="target-cell m-target" data-cell="B10" data-expect="MIN"><span class="target-placeholder">اضغط واكتب MIN</span></td>
+                <td style="background:var(--surface-2);"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sim-feedback" id="mFeedback">
+          <span class="fb-msg">الخلية المحددة الآن: <code dir="ltr" class="ic">B7</code> — اكتب دالة المجموع واضغط Enter، وبعدها انتقل لبقية الخلايا!</span>
+          <button type="button" class="autofill-btn" id="mAutofillBtn" style="background: var(--excel-green);">تعبئة تلقائية C3:C6 ↓</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    دليل ومحاكاة دوال الإكسل — ملف HTML واحد مستقل بالكامل بدون إنترنت أو مكتبات خارجية.
+  </footer>
+
+  <script>
+    (function () {
+      /* ================= SHARED FORMULA ENGINE ================= */
+      function fmtNum(n) {
+        if (!Number.isFinite(n)) return '0';
+        return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+      }
+
+      function normalizeQuotes(str) {
+        return str.replace(/[\u201C\u201D\u201E\u00AB\u00BB]/g, '"');
+      }
+
+      function splitArgsOutsideQuotes(inner, sepChar) {
+        const parts = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < inner.length; i++) {
+          const ch = inner[i];
+          if (ch === '"') {
+            inQuotes = !inQuotes;
+            cur += ch;
+          } else if (ch === sepChar && !inQuotes) {
+            parts.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        parts.push(cur.trim());
+        return { parts, unclosedQuote: inQuotes };
+      }
+
+      function parseValueToken(tok) {
+        const t = tok.trim();
+        if (t === '') return { ok: false, reason: 'empty' };
+        if (t.length >= 2 && t.startsWith('"') && t.endsWith('"')) {
+          return { ok: true, value: t.slice(1, -1), isText: true };
+        }
+        if (/^-?\d+(\.\d+)?$/.test(t)) {
+          return { ok: true, value: Number(t), isText: false };
+        }
+        return { ok: false, reason: 'unquoted', raw: t };
+      }
+
+      /**
+       * Evaluates a user-typed Excel formula against a table's row->number map.
+       * expectedFn: 'SUM' | 'AVERAGE' | 'MAX' | 'MIN' | 'IF'
+       * targetRow: number (used for IF, e.g. 2..6)
+       */
+      function evaluateFormula(rawInput, gradesMap, expectedFn, targetRow) {
+        const raw = rawInput.trim();
+        if (!raw) {
+          return { state: 'empty', display: '', msg: 'الخلية فارغة — اكتب الصيغة بالأعلى واضغط Enter.' };
+        }
+
+        // No leading '=' -> Excel treats as plain text
+        if (!raw.startsWith('=')) {
+          return {
+            state: 'warn',
+            display: raw,
+            isPlainText: true,
+            msg: 'نسيت علامة = بالبداية! بالإكسل أي شي بدون = ينعرض ككلام عادي وما ينحسب.'
+          };
+        }
+
+        // Check Arabic punctuation outside quotes
+        const norm = normalizeQuotes(raw.slice(1).trim());
+        let inQ = false;
+        for (let i = 0; i < norm.length; i++) {
+          const c = norm[i];
+          if (c === '"') inQ = !inQ;
+          else if (!inQ && (c === '؛' || c === '،')) {
+            return {
+              state: 'err',
+              display: '#ERROR!',
+              msg: 'كتبت فارزة عربية (' + c + ')! بدّل الكيبورد للإنكليزي واكتب الفارزة المنقوطة ; (أو ,).'
+            };
+          }
+        }
+
+        // Check unbalanced parentheses
+        let depth = 0;
+        inQ = false;
+        for (let i = 0; i < norm.length; i++) {
+          if (norm[i] === '"') inQ = !inQ;
+          else if (!inQ) {
+            if (norm[i] === '(') depth++;
+            if (norm[i] === ')') depth--;
+          }
+        }
+        if (depth > 0) {
+          return { state: 'err', display: '#ERROR!', msg: 'نسيت تسد القوس ) بنهاية الدالة! اضغط Shift + 0.' };
+        }
+        if (depth < 0) {
+          return { state: 'err', display: '#ERROR!', msg: 'أكو قوس إغلاق ) زايد بدون فتح قوس ( قبله.' };
+        }
+
+        // Match general function call NAME(args)
+        const fnMatch = norm.match(/^([A-Za-z\u0600-\u06FF_]+)\s*\((.*)\)$/);
+        if (!fnMatch) {
+          return {
+            state: 'err',
+            display: '#SYNTAX?',
+            msg: 'تأكد من كتابة اسم الدالة وراها قوسين، مثلاً: =' + (expectedFn === 'IF' ? 'IF(B2>=50;"ناجح";"راسب")' : expectedFn + '(B2:B6)')
+          };
+        }
+
+        const fnName = fnMatch[1].toUpperCase();
+        const argsStr = fnMatch[2].trim();
+
+        // Arabic letters in function name
+        if (/[\u0600-\u06FF]/.test(fnName)) {
+          return {
+            state: 'err',
+            display: '#NAME?',
+            msg: 'اسم الدالة مكتوب بالعربي! حوّل الكيبورد إنكليزي واكتب ' + expectedFn + '.'
+          };
+        }
+
+        // ---- IF Function ----
+        if (fnName === 'IF') {
+          const hasSemi = argsStr.includes(';');
+          const hasComma = argsStr.includes(',');
+          const sepUsed = hasSemi ? ';' : (hasComma ? ',' : ';');
+
+          if (hasSemi && hasComma) {
+            // Check if both appear outside quotes
+            const s1 = splitArgsOutsideQuotes(argsStr, ';').parts.length;
+            const s2 = splitArgsOutsideQuotes(argsStr, ',').parts.length;
+            if (s1 > 1 && s2 > 1) {
+              return {
+                state: 'err',
+                display: '#ERROR!',
+                msg: 'خلطت بين الفارزة المنقوطة ; والفاصلة العادية , بنفس الصيغة! استعمل نوع واحد بس (والأفضل ;).'
+              };
+            }
+          }
+
+          const { parts, unclosedQuote } = splitArgsOutsideQuotes(argsStr, sepUsed);
+          if (unclosedQuote) {
+            return { state: 'err', display: '#ERROR!', msg: 'فتحت علامة تنصيص " ونسيت تسدها! اضغط Shift + \' لغلقها.' };
+          }
+
+          if (parts.length !== 3) {
+            return {
+              state: 'err',
+              display: '#VALUE!',
+              msg: 'دالة IF تحتاج 3 أجزاء مفصولة بـ ; (أو ,): الشرط، نتيجة النجاح، ونتيجة الرسوب.'
+            };
+          }
+
+          const condMatch = parts[0].match(/^([A-Za-z]+)(\d+)\s*(>=|<=|<>|!=|=|>|<)\s*(-?\d+(?:\.\d+)?)$/);
+          if (!condMatch) {
+            return {
+              state: 'err',
+              display: '#VALUE!',
+              msg: 'صيغة الشرط غير مفهومة. اكتبها مثل: B' + (targetRow || 2) + '>=50'
+            };
+          }
+
+          const col = condMatch[1].toUpperCase();
+          const row = parseInt(condMatch[2], 10);
+          const op = condMatch[3];
+          const threshold = Number(condMatch[4]);
+
+          if (col !== 'B' || !(row in gradesMap)) {
+            return {
+              state: 'err',
+              display: '#REF!',
+              msg: 'الخلية ' + col + row + ' ما بيها درجة! درجات الطلاب بالعمود B من B2 إلى B6.'
+            };
+          }
+
+          const vTrue = parseValueToken(parts[1]);
+          const vFalse = parseValueToken(parts[2]);
+
+          if (!vTrue.ok || !vFalse.ok) {
+            return {
+              state: 'err',
+              display: '#NAME?',
+              msg: 'الكلمات مثل "ناجح" و "راسب" لازم تنحط بين علامتي تنصيص " " بالإنكليزي!'
+            };
+          }
+
+          const cellVal = gradesMap[row];
+          let condResult = false;
+          if (op === '>=') condResult = cellVal >= threshold;
+          else if (op === '<=') condResult = cellVal <= threshold;
+          else if (op === '>') condResult = cellVal > threshold;
+          else if (op === '<') condResult = cellVal < threshold;
+          else if (op === '=') condResult = cellVal === threshold;
+          else if (op === '<>' || op === '!=') condResult = cellVal !== threshold;
+
+          const outVal = condResult ? vTrue.value : vFalse.value;
+
+          if (expectedFn !== 'IF') {
+            return {
+              state: 'warn',
+              display: String(outVal),
+              isIfResult: true,
+              msg: 'الصيغة اشتغلت وطلعت "' + outVal + '"، بس هنا نريد نطبّق دالة ' + expectedFn + '!'
+            };
+          }
+
+          if (targetRow && row !== targetRow) {
+            return {
+              state: 'warn',
+              display: String(outVal),
+              isIfResult: true,
+              msg: 'اشتغلت! بس إنت واقف بالصف ' + targetRow + ' وفحصت B' + row + ' بدل B' + targetRow + '.'
+            };
+          }
+
+          if (op === '>' && threshold === 50) {
+            return {
+              state: 'warn',
+              display: String(outVal),
+              isIfResult: true,
+              solved: true,
+              canAutofill: true,
+              msg: 'ممتاز اشتغلت! بس ملاحظة صغيرة: لو طالب أخذ 50 بالضبط راح يطلع راسب، الأفضل تكتب >= بدل >.'
+            };
+          }
+
+          return {
+            state: 'ok',
+            display: String(outVal),
+            isIfResult: true,
+            solved: true,
+            canAutofill: true,
+            msg: 'عاشت إيدك! الصيغة مضبوطة 100% والنتيجة "' + outVal + '" — جرّب تعدّل الدرجة أقل من 50 وشوفها تنقلب!'
+          };
+        }
+
+        // ---- Range Functions: SUM, AVERAGE, MAX, MIN ----
+        const knownRangeFns = ['SUM', 'AVERAGE', 'MAX', 'MIN'];
+        if (!knownRangeFns.includes(fnName)) {
+          let extra = '';
+          if (fnName === 'AVRAGE' || fnName === 'AVG' || fnName === 'AVARAGE') {
+            extra = ' (تأكد من إملاء AVERAGE — تكتب كاملة مع حرف E!)';
+          }
+          return {
+            state: 'err',
+            display: '#NAME?',
+            msg: 'الإكسل ما يعرف دالة اسمها ' + fnName + extra + '. الدالة المطلوبة هنا هي ' + expectedFn + '.'
+          };
+        }
+
+        const rangeMatch = argsStr.match(/^([A-Za-z]+)(\d+)\s*:\s*([A-Za-z]+)(\d+)$/);
+        if (!rangeMatch) {
+          return {
+            state: 'err',
+            display: '#VALUE!',
+            msg: 'صيغة النطاق مو مضبوطة! لازم تكتب بداية النطاق ونقطتين ونهاية النطاق مثل: B2:B6'
+          };
+        }
+
+        const c1 = rangeMatch[1].toUpperCase();
+        const r1 = parseInt(rangeMatch[2], 10);
+        const c2 = rangeMatch[3].toUpperCase();
+        const r2 = parseInt(rangeMatch[4], 10);
+
+        if (c1 !== 'B' || c2 !== 'B') {
+          return {
+            state: 'err',
+            display: '#VALUE!',
+            msg: 'الدرجات موجودة بالعمود B مو العمود ' + (c1 !== 'B' ? c1 : c2) + '! استخدم النطاق B2:B6.'
+          };
+        }
+
+        const startR = Math.min(r1, r2);
+        const endR = Math.max(r1, r2);
+        const vals = [];
+        for (let r = startR; r <= endR; r++) {
+          if (r in gradesMap && Number.isFinite(gradesMap[r])) {
+            vals.push(gradesMap[r]);
+          }
+        }
+
+        if (vals.length === 0) {
+          return {
+            state: 'err',
+            display: '#REF!',
+            msg: 'ماكو درجات بهذا النطاق! درجات الطلاب من الصف 2 إلى الصف 6 (B2:B6).'
+          };
+        }
+
+        let res = 0;
+        if (fnName === 'SUM') res = vals.reduce((a, b) => a + b, 0);
+        else if (fnName === 'AVERAGE') res = vals.reduce((a, b) => a + b, 0) / vals.length;
+        else if (fnName === 'MAX') res = Math.max(...vals);
+        else if (fnName === 'MIN') res = Math.min(...vals);
+
+        const formatted = fmtNum(res);
+
+        if (fnName !== expectedFn) {
+          return {
+            state: 'warn',
+            display: formatted,
+            msg: 'صيغة ' + fnName + ' اشتغلت وطلعت ' + formatted + '، بس بهذا التمرين نريد تكتب دالة ' + expectedFn + '!'
+          };
+        }
+
+        if (startR !== 2 || endR !== 6) {
+          return {
+            state: 'warn',
+            display: formatted,
+            msg: 'المعادلة اشتغلت وطلعت ' + formatted + '، بس نطاقك (' + c1 + startR + ':' + c2 + endR + ') مو كامل — المطلوب B2:B6.'
+          };
+        }
+
+        return {
+          state: 'ok',
+          display: formatted,
+          solved: true,
+          msg: 'عاشت إيدك! الصيغة مضبوطة 100% والنتيجة = ' + formatted + '. جرّب تغيّر أي درجة بالجدول وشوفها تتحدث فوراً!'
+        };
+      }
+
+      /* ================= PROGRESS TRACKER ================= */
+      const solvedSet = new Set();
+      function markSolved(fnKey) {
+        if (!solvedSet.has(fnKey)) {
+          solvedSet.add(fnKey);
+          const card = document.querySelector('[data-fn-card="' + fnKey + '"]');
+          if (card) card.classList.add('is-solved');
+          const count = solvedSet.size;
+          document.getElementById('progText').textContent =
+            count === 5
+              ? 'بطل! طبّقت كل الدوال الـ 5 بنجاح!'
+              : 'إنجازك بالتطبيق العملي: ' + count + ' من 5 دوال';
+          document.getElementById('progFill').style.width = (count * 20) + '%';
+        }
+      }
+
+      /* ================= HELPER: INSERT AT CURSOR ================= */
+      function insertAtCursor(inputEl, text) {
+        const start = inputEl.selectionStart ?? inputEl.value.length;
+        const end = inputEl.selectionEnd ?? inputEl.value.length;
+        const val = inputEl.value;
+        inputEl.value = val.slice(0, start) + text + val.slice(end);
+        inputEl.focus();
+        const pos = start + text.length;
+        inputEl.setSelectionRange(pos, pos);
+      }
+
+      function renderCellOutput(cellEl, res, placeholder) {
+        if (res.state === 'empty') {
+          cellEl.innerHTML = '<span class="target-placeholder">' + placeholder + '</span>';
+        } else if (res.state === 'err') {
+          cellEl.innerHTML = '<span class="cell-err">' + res.display + '</span>';
+        } else if (res.isIfResult) {
+          const isPassWord = res.display.includes('ناجح') || res.display.toLowerCase() === 'pass';
+          const isFailWord = res.display.includes('راسب') || res.display.toLowerCase() === 'fail';
+          if (isPassWord) cellEl.innerHTML = '<span class="pass-pill">' + res.display + '</span>';
+          else if (isFailWord) cellEl.innerHTML = '<span class="fail-pill">' + res.display + '</span>';
+          else cellEl.textContent = res.display;
+        } else {
+          cellEl.textContent = res.display;
+        }
+      }
+
+      function setFeedback(fbBox, state, msg) {
+        fbBox.classList.remove('ok', 'warn', 'err');
+        if (state === 'ok' || state === 'warn' || state === 'err') {
+          fbBox.classList.add(state);
+        }
+        fbBox.querySelector('.fb-msg').textContent = msg;
+      }
+
+      /* ================= INIT EACH PER-FUNCTION SIMULATOR ================= */
+      const hints = {
+        SUM: 'التلميح: اكتب =SUM(B2:B6) واضغط Enter.',
+        AVERAGE: 'التلميح: اكتب =AVERAGE(B2:B6) واضغط Enter (انتبه لحرف E بالوسط).',
+        MAX: 'التلميح: اكتب =MAX(B2:B6) واضغط Enter.',
+        MIN: 'التلميح: اكتب =MIN(B2:B6) واضغط Enter.',
+        IF: 'التلميح: اكتب =IF(B2>=50;"ناجح";"راسب") — أو بالفاصلة العادية , بدل ;.'
+      };
+
+      document.querySelectorAll('.sim-box[data-sim]').forEach((box) => {
+        const simFn = box.dataset.sim;
+        const input = box.querySelector('.sim-input');
+        const runBtn = box.querySelector('.sim-run-btn');
+        const hintBtn = box.querySelector('.sim-hint-btn');
+        const clearBtn = box.querySelector('.sim-clear-btn');
+        const cellRefBox = box.querySelector('.cell-ref-box');
+        const fbBox = box.querySelector('.sim-feedback');
+        const gradeInputs = Array.from(box.querySelectorAll('.grade-cell-in'));
+        const targetCells = Array.from(box.querySelectorAll('.target-cell'));
+        const autofillBtn = box.querySelector('.autofill-btn');
+
+        // Store formulas per target cell (important for IF with C2..C6)
+        const storedFormulas = {};
+        let activeCell = targetCells[0];
+
+        function getGradesMap() {
+          const map = {};
+          gradeInputs.forEach((gi) => {
+            const r = parseInt(gi.dataset.row, 10);
+            const v = gi.value.trim();
+            map[r] = v === '' ? 0 : Number(v);
+          });
+          return map;
+        }
+
+        function runForCell(cell, formulaStr, showFeedback) {
+          const tName = cell.dataset.target;
+          const tRow = cell.dataset.row ? parseInt(cell.dataset.row, 10) : null;
+          storedFormulas[tName] = formulaStr;
+
+          const res = evaluateFormula(formulaStr, getGradesMap(), simFn, tRow);
+          renderCellOutput(cell, res, simFn === 'IF' ? '—' : 'اكتب الصيغة فوق ↑');
+
+          if (showFeedback) {
+            setFeedback(fbBox, res.state, res.msg);
+            if (res.solved) markSolved(simFn);
+            if (autofillBtn) {
+              autofillBtn.classList.toggle('show', Boolean(res.canAutofill && tName === 'C2'));
+            }
+          }
+          return res;
+        }
+
+        function recalcAllStored() {
+          targetCells.forEach((cell) => {
+            const tName = cell.dataset.target;
+            if (storedFormulas[tName]) {
+              runForCell(cell, storedFormulas[tName], cell === activeCell);
+            }
+          });
+        }
+
+        // Select target cell on click
+        targetCells.forEach((cell) => {
+          cell.addEventListener('click', () => {
+            targetCells.forEach((c) => c.classList.remove('is-active'));
+            cell.classList.add('is-active');
+            activeCell = cell;
+            const tName = cell.dataset.target;
+            cellRefBox.textContent = tName;
+            input.value = storedFormulas[tName] || '';
+            input.focus();
+          });
+        });
+
+        // Quick symbol buttons
+        box.querySelectorAll('.sym-key').forEach((btn) => {
+          btn.addEventListener('click', () => insertAtCursor(input, btn.dataset.ins));
+        });
+
+        runBtn.addEventListener('click', () => runForCell(activeCell, input.value, true));
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            runForCell(activeCell, input.value, true);
+          }
+        });
+
+        gradeInputs.forEach((gi) => {
+          gi.addEventListener('input', recalcAllStored);
+        });
+
+        hintBtn.addEventListener('click', () => {
+          setFeedback(fbBox, 'warn', hints[simFn]);
+          input.focus();
+        });
+
+        clearBtn.addEventListener('click', () => {
+          targetCells.forEach((c) => {
+            const tName = c.dataset.target;
+            delete storedFormulas[tName];
+            c.innerHTML = '<span class="target-placeholder">' + (simFn === 'IF' && tName !== 'C2' ? '—' : 'اكتب الصيغة فوق ↑') + '</span>';
+          });
+          input.value = '';
+          if (autofillBtn) autofillBtn.classList.remove('show');
+          setFeedback(fbBox, '', 'انمسحت الخلية — اكتب الصيغة من جديد وجرّب!');
+          input.focus();
+        });
+
+        if (autofillBtn) {
+          autofillBtn.addEventListener('click', () => {
+            const baseFormula = storedFormulas['C2'];
+            if (!baseFormula) return;
+            targetCells.forEach((cell) => {
+              const r = cell.dataset.row;
+              if (r && r !== '2') {
+                const shifted = baseFormula.replace(/([Bb])2\b/g, '$1' + r);
+                runForCell(cell, shifted, false);
+              }
+            });
+            setFeedback(fbBox, 'ok', 'تم السحب والتعبئة التلقائية لـ C3:C6! عدّل أي درجة بالعمود B وشوف النتائج تتغير لحالها.');
+          });
+        }
+      });
+
+      /* ================= MASTER COMBINED SHEET ================= */
+      (function initMaster() {
+        const mBox = document.getElementById('masterSim');
+        const mCellRef = document.getElementById('mCellRef');
+        const mInput = document.getElementById('mInput');
+        const mRunBtn = document.getElementById('mRunBtn');
+        const mFeedback = document.getElementById('mFeedback');
+        const mAutofillBtn = document.getElementById('mAutofillBtn');
+        const mGrades = Array.from(mBox.querySelectorAll('.m-grade'));
+        const mTargets = Array.from(mBox.querySelectorAll('.m-target'));
+        const mStored = {};
+        const defaultGrades = [85, 92, 44, 76, 63];
+
+        let active = mBox.querySelector('.m-target.is-active');
+
+        function getMap() {
+          const map = {};
+          mGrades.forEach((g) => {
+            const r = parseInt(g.dataset.row, 10);
+            map[r] = g.value.trim() === '' ? 0 : Number(g.value);
+          });
+          return map;
+        }
+
+        function runCell(cell, formulaStr, showFb) {
+          const addr = cell.dataset.cell;
+          const expect = cell.dataset.expect;
+          const row = cell.dataset.row ? parseInt(cell.dataset.row, 10) : null;
+          mStored[addr] = formulaStr;
+
+          const res = evaluateFormula(formulaStr, getMap(), expect, row);
+          const ph = expect === 'IF' ? addr + ' (IF)' : 'اضغط واكتب ' + expect;
+          renderCellOutput(cell, res, ph);
+
+          if (showFb) {
+            setFeedback(mFeedback, res.state, res.msg);
+            if (res.solved) markSolved(expect);
+            mAutofillBtn.classList.toggle('show', Boolean(res.canAutofill && addr === 'C2'));
+          }
+        }
+
+        mTargets.forEach((cell) => {
+          cell.addEventListener('click', () => {
+            mTargets.forEach((c) => c.classList.remove('is-active'));
+            cell.classList.add('is-active');
+            active = cell;
+            const addr = cell.dataset.cell;
+            mCellRef.textContent = addr;
+            mInput.value = mStored[addr] || '';
+            setFeedback(mFeedback, '', 'الخلية المحددة: ' + addr + ' — المطلوب دالة ' + cell.dataset.expect);
+            mInput.focus();
+          });
+        });
+
+        mBox.querySelectorAll('.sym-key').forEach((btn) => {
+          btn.addEventListener('click', () => insertAtCursor(mInput, btn.dataset.ins));
+        });
+
+        mRunBtn.addEventListener('click', () => runCell(active, mInput.value, true));
+        mInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            runCell(active, mInput.value, true);
+          }
+        });
+
+        mGrades.forEach((g) => {
+          g.addEventListener('input', () => {
+            mTargets.forEach((c) => {
+              const addr = c.dataset.cell;
+              if (mStored[addr]) runCell(c, mStored[addr], c === active);
+            });
+          });
+        });
+
+        mAutofillBtn.addEventListener('click', () => {
+          const base = mStored['C2'];
+          if (!base) return;
+          mTargets.forEach((c) => {
+            if (c.dataset.expect === 'IF' && c.dataset.row !== '2') {
+              const shifted = base.replace(/([Bb])2\b/g, '$1' + c.dataset.row);
+              runCell(c, shifted, false);
+            }
+          });
+          setFeedback(mFeedback, 'ok', 'تمت التعبئة التلقائية للخلايا C3:C6 بنجاح!');
+        });
+
+        document.getElementById('masterRandom').addEventListener('click', () => {
+          mGrades.forEach((g) => { g.value = Math.floor(Math.random() * 76) + 25; });
+          mTargets.forEach((c) => {
+            const addr = c.dataset.cell;
+            if (mStored[addr]) runCell(c, mStored[addr], c === active);
+          });
+        });
+
+        document.getElementById('masterReset').addEventListener('click', () => {
+          mGrades.forEach((g, idx) => { g.value = defaultGrades[idx]; });
+          mTargets.forEach((c) => {
+            const addr = c.dataset.cell;
+            delete mStored[addr];
+            const exp = c.dataset.expect;
+            c.innerHTML = '<span class="target-placeholder">' + (exp === 'IF' ? addr + ' (IF)' : 'اضغط واكتب ' + exp) + '</span>';
+          });
+          mInput.value = '';
+          mAutofillBtn.classList.remove('show');
+          setFeedback(mFeedback, '', 'رجعت الورقة من الصفر — ابدأ بالخلية ' + active.dataset.cell);
+        });
+      })();
+
+      /* ================= COPY BUTTONS & IF SEPARATOR TOGGLE ================= */
+      let sep = ';';
+      const ifMainFormula = document.getElementById('ifMainFormula');
+      const ifCopyBtn = document.getElementById('ifCopyBtn');
+      const ifSepBtn = document.getElementById('ifSepBtn');
+
+      ifSepBtn.addEventListener('click', () => {
+        sep = sep === ';' ? ',' : ';';
+        ifMainFormula.innerHTML = `=IF(B2&gt;=50${sep}&quot;<bdi>ناجح</bdi>&quot;${sep}&quot;<bdi>راسب</bdi>&quot;)`;
+        ifCopyBtn.setAttribute('data-copy', `=IF(B2>=50${sep}"ناجح"${sep}"راسب")`);
+        ifSepBtn.textContent = sep === ';' ? 'جرّب بالفاصلة ,' : 'رجّع للمنقوطة ;';
+      });
+
+      function fallbackCopy(str) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      document.querySelectorAll('.btn-copy').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-copy');
+          const markDone = () => {
+            if (!btn.dataset.orig) btn.dataset.orig = btn.textContent;
+            btn.textContent = 'اننسخت ✓';
+            btn.classList.add('done');
+            clearTimeout(btn._t);
+            btn._t = setTimeout(() => {
+              btn.textContent = btn.dataset.orig;
+              btn.classList.remove('done');
+            }, 1700);
+          };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(markDone).catch(() => {
+              if (fallbackCopy(text)) markDone();
+            });
+          } else if (fallbackCopy(text)) {
+            markDone();
+          }
+        });
+      });
+
+      /* ================= THEME TOGGLE & SCROLLSPY ================= */
+      const themeBtn = document.getElementById('themeBtn');
+      const modes = ['auto', 'light', 'dark'];
+      const modeText = { auto: 'المظهر: تلقائي', light: 'المظهر: فاتح', dark: 'المظهر: داكن' };
+      let mIdx = 0;
+
+      themeBtn.addEventListener('click', () => {
+        mIdx = (mIdx + 1) % modes.length;
+        const m = modes[mIdx];
+        if (m === 'auto') document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', m);
+        themeBtn.textContent = modeText[m];
+      });
+
+      const navLinks = Array.from(document.querySelectorAll('#navStrip a'));
+      const secs = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              const href = '#' + en.target.id;
+              navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === href));
+            }
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        secs.forEach((s) => io.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>
