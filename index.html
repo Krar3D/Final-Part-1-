@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>زبدة دوال الإكسل — شرح + محاكاة تفاعلية لكل دالة</title>
+  <title> دوال الإكسل — شرح + محاكاة تفاعلية لكل دالة</title>
   <style>
     :root {
       --bg: #f3f5f9;
@@ -1252,9 +1252,9 @@
       </div>
 
       <div class="tip-box">
-        <strong>ملاحظة الفارزة المنقوطة بدالة IF:</strong>
-        الأساس بهذا الدليل هو <strong>الفارزة المنقوطة</strong> <code dir="ltr" class="ic">;</code>.
-        إذا كتبتها على حاسبتك بالإكسل وطلعلك خطأ، جرّب فوراً <strong>الفارزة العادية</strong> <code dir="ltr" class="ic">,</code> بدلها (حسب الإعدادات الإقليمية للجهاز). والمحاكاة الموجودة هنا تقبل الاثنين!
+        <strong>ملاحظة الفاصلة بدالة IF:</strong>
+        الأساس بهذا الدليل هو <strong>الفاصلة الأصلية (العادية)</strong> <code dir="ltr" class="ic">,</code>.
+        إذا كتبتها على حاسبتك بالإكسل وطلعلك خطأ، جرّب فوراً <strong>الفارزة المنقوطة</strong> <code dir="ltr" class="ic">;</code> بدلها (حسب الإعدادات الإقليمية للجهاز). والمحاكاة الموجودة هنا تقبل الاثنين!
       </div>
     </section>
 
@@ -1766,11 +1766,11 @@
         <div class="formula-bar">
           <div class="formula-left">
             <span class="fx-chip">fx</span>
-            <code dir="ltr" class="formula-text" id="ifMainFormula">=IF(B2&gt;=50;&quot;<bdi>ناجح</bdi>&quot;;&quot;<bdi>راسب</bdi>&quot;)</code>
+            <code dir="ltr" class="formula-text" id="ifMainFormula">=IF(B2&gt;=50,&quot;<bdi>ناجح</bdi>&quot;,&quot;<bdi>راسب</bdi>&quot;)</code>
           </div>
           <div class="formula-btns">
-            <button type="button" class="btn-alt" id="ifSepBtn" title="تبديل بين الفارزة المنقوطة والفاصلة العادية">جرّب بالفاصلة ,</button>
-            <button type="button" class="btn-copy" id="ifCopyBtn" data-copy='=IF(B2>=50;"ناجح";"راسب")'>نسخ الصيغة</button>
+            <button type="button" class="btn-alt" id="ifSepBtn" title="تبديل بين الفاصلة العادية والفارزة المنقوطة">جرّب بالمنقوطة ;</button>
+            <button type="button" class="btn-copy" id="ifCopyBtn" data-copy='=IF(B2>=50,"ناجح","راسب")'>نسخ الصيغة</button>
           </div>
         </div>
 
@@ -1780,7 +1780,7 @@
             <ul class="anatomy-list">
               <li><code dir="ltr" class="tok">=IF</code><span>معناها "إذا" — بداية الدالة الشرطية.</span></li>
               <li><code dir="ltr" class="tok">B2&gt;=50</code><span><strong>الجزء 1 (السؤال):</strong> هل درجة الخلية <code dir="ltr" class="ic">B2</code> أكبر أو تساوي 50؟</span></li>
-              <li><code dir="ltr" class="tok">;</code><span><strong>الفارزة المنقوطة (الأساس):</strong> تفصل بين أجزاء الدالة. (إذا ما اشتغلت بدّلها إلى <code dir="ltr" class="ic">,</code>).</span></li>
+              <li><code dir="ltr" class="tok">,</code><span><strong>الفاصلة (الأساس):</strong> تفصل بين أجزاء الدالة. (إذا ما اشتغلت بدّلها إلى <code dir="ltr" class="ic">;</code>).</span></li>
               <li><code dir="ltr" class="tok">&quot;<bdi>ناجح</bdi>&quot;</code><span><strong>الجزء 2 (إذا إي):</strong> ينطبع هذا الكلام إذا الشرط صح.</span></li>
               <li><code dir="ltr" class="tok">&quot;<bdi>راسب</bdi>&quot;</code><span><strong>الجزء 3 (إذا لا):</strong> ينطبع هذا الكلام إذا الشرط خطأ.</span></li>
             </ul>
@@ -1793,9 +1793,9 @@
               <li>اضغط <kbd>=</kbd> ثم اكتب <span class="keys"><kbd>I</kbd><kbd>F</kbd></span>.</li>
               <li>افتح القوس: <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>9</kbd></span></li>
               <li>اكتب <span class="keys"><kbd>B</kbd><kbd>2</kbd></span> ثم اضغط <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>.</kbd></span> (حرف ز) لكتابة <code dir="ltr" class="ic">&gt;</code> ثم <kbd>=</kbd> ثم <span class="keys"><kbd>5</kbd><kbd>0</kbd></span>.</li>
-              <li>اضغط <kbd>;</kbd> (حرف ك <strong>بدون Shift</strong>) للفارزة المنقوطة الأولى <span style="color:var(--text-soft);font-size:0.84rem;">(أو <kbd>,</kbd> كبديل)</span>.</li>
+              <li>اضغط <kbd>,</kbd> (حرف و <strong>بدون Shift</strong>) للفاصلة الأولى <span style="color:var(--text-soft);font-size:0.84rem;">(أو <kbd>;</kbd> كبديل)</span>.</li>
               <li>اضغط <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>'</kbd></span> (حرف ط) لفتح <code dir="ltr" class="ic">&quot;</code>، بدّل عربي <span class="keys"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd></span> واكتب <strong>ناجح</strong>، رجّع إنكليزي وسد التنصيص <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>'</kbd></span>.</li>
-              <li>اضغط <kbd>;</kbd> للفارزة المنقوطة الثانية (أو <kbd>,</kbd>).</li>
+              <li>اضغط <kbd>,</kbd> للفاصلة الثانية (أو <kbd>;</kbd>).</li>
               <li>اضغط <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>'</kbd></span>، بدّل عربي واكتب <strong>راسب</strong>، رجّع إنكليزي وسد التنصيص <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>'</kbd></span>.</li>
               <li>سد القوس <span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>0</kbd></span> واضغط <kbd>Enter</kbd>.</li>
               <li>لباقي الطلاب (<code dir="ltr" class="ic">C3:C6</code>): اسحب المربع الصغير بزاوية <code dir="ltr" class="ic">C2</code> للأسفل!</li>
@@ -1805,8 +1805,8 @@
 
         <div class="tip-box">
           <strong>إذا طلعتلك رسالة خطأ بدالة IF على الإكسل:</strong>
-          1) بدّل الفارزة المنقوطة <code dir="ltr" class="ic">;</code> إلى الفاصلة العادية <code dir="ltr" class="ic">,</code> لتصير:
-          <code dir="ltr" class="ic">=IF(B2&gt;=50,&quot;<bdi>ناجح</bdi>&quot;,&quot;<bdi>راسب</bdi>&quot;)</code><br>
+          1) بدّل الفاصلة العادية <code dir="ltr" class="ic">,</code> إلى الفارزة المنقوطة <code dir="ltr" class="ic">;</code> لتصير:
+          <code dir="ltr" class="ic">=IF(B2&gt;=50;&quot;<bdi>ناجح</bdi>&quot;;&quot;<bdi>راسب</bdi>&quot;)</code><br>
           2) تأكد إن علامات التنصيص <code dir="ltr" class="ic">&quot; &quot;</code> كتبتها والكيبورد إنكليزي.
         </div>
 
@@ -1834,7 +1834,7 @@
           <div class="excel-fx-bar">
             <span class="cell-ref-box">C2</span>
             <span class="fx-mark">fx</span>
-            <input type="text" dir="ltr" class="sim-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder='اكتب هنا مثلاً =IF(B2>=50;"ناجح";"راسب")'>
+            <input type="text" dir="ltr" class="sim-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder='اكتب هنا مثلاً =IF(B2>=50,"ناجح","راسب")'>
             <button type="button" class="sim-run-btn">تنفيذ ↵</button>
           </div>
 
@@ -1844,8 +1844,8 @@
             <button type="button" class="sym-key" data-ins="(">(</button>
             <button type="button" class="sym-key" data-ins=")">)</button>
             <button type="button" class="sym-key" data-ins=">=">&gt;=</button>
-            <button type="button" class="sym-key" data-ins=";">;</button>
             <button type="button" class="sym-key" data-ins=",">,</button>
+            <button type="button" class="sym-key" data-ins=";">;</button>
             <button type="button" class="sym-key" data-ins='"'>&quot;</button>
             <button type="button" class="sym-key" data-ins='"ناجح"'>&quot;ناجح&quot;</button>
             <button type="button" class="sym-key" data-ins='"راسب"'>&quot;راسب&quot;</button>
@@ -1888,7 +1888,7 @@
           </div>
 
           <div class="sim-feedback">
-            <span class="fb-msg">اكتب صيغة النجاح والرسوب للخلية <code dir="ltr" class="ic">C2</code> (بالفارزة المنقوطة <code dir="ltr" class="ic">;</code> أو العادية <code dir="ltr" class="ic">,</code>)، وبعدها تقدر تسحبها للبقية!</span>
+            <span class="fb-msg">اكتب صيغة النجاح والرسوب للخلية <code dir="ltr" class="ic">C2</code> (بالفاصلة <code dir="ltr" class="ic">,</code> أو الفارزة المنقوطة <code dir="ltr" class="ic">;</code>)، وبعدها تقدر تسحبها للبقية!</span>
             <button type="button" class="autofill-btn" id="ifAutofillBtn">اسحب للأسفل (تعبئة C3:C6) ↓</button>
           </div>
         </div>
@@ -1924,8 +1924,8 @@
           <button type="button" class="sym-key" data-ins="(">(</button>
           <button type="button" class="sym-key" data-ins=")">)</button>
           <button type="button" class="sym-key" data-ins=":">:</button>
-          <button type="button" class="sym-key" data-ins=";">;</button>
           <button type="button" class="sym-key" data-ins=",">,</button>
+          <button type="button" class="sym-key" data-ins=";">;</button>
           <button type="button" class="sym-key" data-ins=">=">&gt;=</button>
           <button type="button" class="sym-key" data-ins='"'>&quot;</button>
           <button type="button" class="sym-key" data-ins="B2:B6">B2:B6</button>
@@ -2075,7 +2075,7 @@
             return {
               state: 'err',
               display: '#ERROR!',
-              msg: 'كتبت فارزة عربية (' + c + ')! بدّل الكيبورد للإنكليزي واكتب الفارزة المنقوطة ; (أو ,).'
+              msg: 'كتبت فارزة عربية (' + c + ')! بدّل الكيبورد للإنكليزي واكتب الفاصلة , (أو ;).'
             };
           }
         }
@@ -2103,7 +2103,7 @@
           return {
             state: 'err',
             display: '#SYNTAX?',
-            msg: 'تأكد من كتابة اسم الدالة وراها قوسين، مثلاً: =' + (expectedFn === 'IF' ? 'IF(B2>=50;"ناجح";"راسب")' : expectedFn + '(B2:B6)')
+            msg: 'تأكد من كتابة اسم الدالة وراها قوسين، مثلاً: =' + (expectedFn === 'IF' ? 'IF(B2>=50,"ناجح","راسب")' : expectedFn + '(B2:B6)')
           };
         }
 
@@ -2133,7 +2133,7 @@
               return {
                 state: 'err',
                 display: '#ERROR!',
-                msg: 'خلطت بين الفارزة المنقوطة ; والفاصلة العادية , بنفس الصيغة! استعمل نوع واحد بس (والأفضل ;).'
+                msg: 'خلطت بين الفاصلة , والفارزة المنقوطة ; بنفس الصيغة! استعمل نوع واحد بس (والأفضل ,).'
               };
             }
           }
@@ -2147,7 +2147,7 @@
             return {
               state: 'err',
               display: '#VALUE!',
-              msg: 'دالة IF تحتاج 3 أجزاء مفصولة بـ ; (أو ,): الشرط، نتيجة النجاح، ونتيجة الرسوب.'
+              msg: 'دالة IF تحتاج 3 أجزاء مفصولة بـ , (أو ;): الشرط، نتيجة النجاح، ونتيجة الرسوب.'
             };
           }
 
@@ -2376,7 +2376,7 @@
         AVERAGE: 'التلميح: اكتب =AVERAGE(B2:B6) واضغط Enter (انتبه لحرف E بالوسط).',
         MAX: 'التلميح: اكتب =MAX(B2:B6) واضغط Enter.',
         MIN: 'التلميح: اكتب =MIN(B2:B6) واضغط Enter.',
-        IF: 'التلميح: اكتب =IF(B2>=50;"ناجح";"راسب") — أو بالفاصلة العادية , بدل ;.'
+        IF: 'التلميح: اكتب =IF(B2>=50,"ناجح","راسب") — أو بالفارزة المنقوطة ; بدل ,.'
       };
 
       document.querySelectorAll('.sim-box[data-sim]').forEach((box) => {
@@ -2605,16 +2605,16 @@
       })();
 
       /* ================= COPY BUTTONS & IF SEPARATOR TOGGLE ================= */
-      let sep = ';';
+      let sep = ',';
       const ifMainFormula = document.getElementById('ifMainFormula');
       const ifCopyBtn = document.getElementById('ifCopyBtn');
       const ifSepBtn = document.getElementById('ifSepBtn');
 
       ifSepBtn.addEventListener('click', () => {
-        sep = sep === ';' ? ',' : ';';
+        sep = sep === ',' ? ';' : ',';
         ifMainFormula.innerHTML = `=IF(B2&gt;=50${sep}&quot;<bdi>ناجح</bdi>&quot;${sep}&quot;<bdi>راسب</bdi>&quot;)`;
         ifCopyBtn.setAttribute('data-copy', `=IF(B2>=50${sep}"ناجح"${sep}"راسب")`);
-        ifSepBtn.textContent = sep === ';' ? 'جرّب بالفاصلة ,' : 'رجّع للمنقوطة ;';
+        ifSepBtn.textContent = sep === ',' ? 'جرّب بالمنقوطة ;' : 'رجّع للفاصلة ,';
       });
 
       function fallbackCopy(str) {
